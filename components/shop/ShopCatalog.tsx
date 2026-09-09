@@ -18,8 +18,10 @@ import {
   catalogBrands,
   catalogConditions,
   catalogPriceBounds,
+  defaultShopQuery,
   filterAndSortProducts,
   formatResultCount,
+  getShopEmptyCopy,
 } from "@/lib/productFilters";
 
 export type ShopCatalogProps = {
@@ -43,9 +45,22 @@ export function ShopCatalog({ products, categories }: ShopCatalogProps) {
   );
   const priceBounds = useMemo(() => catalogPriceBounds(products), [products]);
   const resultLabel = formatResultCount(results.length);
+  const empty = getShopEmptyCopy(query, categories, products);
 
   const commit = (patch: Partial<typeof query>) => {
     setQuery({ ...query, ...patch });
+  };
+
+  const handleEmptyPrimary = () => {
+    if (empty.primary.action === "clear-search") {
+      setQuery({ ...query, q: "" });
+      return;
+    }
+    if (empty.primary.action === "clear-filters") {
+      setQuery({ ...defaultShopQuery, q: query.q });
+      return;
+    }
+    clearQuery();
   };
 
   const filterProps = {
@@ -64,6 +79,7 @@ export function ShopCatalog({ products, categories }: ShopCatalogProps) {
         placeholder={shopCopy.searchPlaceholder}
         value={query.q}
         onValueChange={(q) => commit({ q })}
+        className="lg:hidden"
       />
 
       <div className="mt-5 min-w-0 md:mt-6">
@@ -100,7 +116,14 @@ export function ShopCatalog({ products, categories }: ShopCatalogProps) {
             {results.length > 0 ? (
               <ProductGrid products={results} />
             ) : (
-              <EmptyState onClear={clearQuery} />
+              <EmptyState
+                title={empty.title}
+                body={empty.body}
+                primaryLabel={empty.primary.label}
+                onPrimary={handleEmptyPrimary}
+                secondaryLabel={empty.secondary?.label}
+                secondaryHref={empty.secondary?.href}
+              />
             )}
           </section>
         </div>

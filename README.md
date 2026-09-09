@@ -27,6 +27,7 @@ The app serves at [http://localhost:43125](http://localhost:43125).
 | --- | --- |
 | `/` | Homepage |
 | `/shop` | Product catalogue |
+| `/deals` | Selected offers |
 | `/product/[slug]` | Product detail |
 | `/cart` | Shopping cart |
 | `/checkout` | Demo checkout preview |

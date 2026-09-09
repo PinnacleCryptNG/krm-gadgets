@@ -48,6 +48,11 @@ export function getDealProducts(): Product[] {
   );
 }
 
+export function getDealCategories(): Category[] {
+  const slugs = new Set(getDealProducts().map((product) => product.category));
+  return getCategories().filter((category) => slugs.has(category.slug));
+}
+
 export function getProductBySlug(slug: string): Product | null {
   return products.find((product) => product.slug === slug) ?? null;
 }

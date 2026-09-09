@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -29,7 +29,9 @@ export function AddToCartButton({
   const [status, setStatus] = useState<"idle" | "added">("idle");
   const noteId = `cart-note-${productId}`;
 
-  function handleAdd() {
+  function handleAdd(event: MouseEvent<HTMLButtonElement>) {
+    event.preventDefault();
+    event.stopPropagation();
     addItem(productId, quantity);
     setStatus("added");
     if (openDrawerOnAdd) {

@@ -23,7 +23,7 @@ export const business = {
     "Phones, laptops, audio, and accessories — chosen with clear prices.",
   url: "https://krmgadgets.ng",
   locale: "en-NG",
-  announcement: "New gadgets. Great value. Shop with confidence.",
+  announcement: "Smart Tech. Better Choices.",
   positioning:
     "KRM Gadgets is built around making modern technology easier to discover, compare and buy.",
   phone: {

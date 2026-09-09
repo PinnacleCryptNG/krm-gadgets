@@ -7,10 +7,26 @@ import { shopCopy } from "@/data/shop";
 import { site } from "@/data/site";
 import { getCatalogProducts, getCategories } from "@/lib/commerce";
 
-export const metadata: Metadata = {
-  title: shopCopy.title,
-  description: `${shopCopy.description} ${site.tagline}`,
+type ShopPageProps = {
+  searchParams: Promise<{ q?: string | string[] }>;
 };
+
+export async function generateMetadata({
+  searchParams,
+}: ShopPageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const q = typeof params.q === "string" ? params.q.trim() : "";
+  const metadata: Metadata = {
+    title: shopCopy.title,
+    description: `${shopCopy.description} ${site.tagline}`,
+  };
+
+  if (q) {
+    metadata.robots = { index: false, follow: false };
+  }
+
+  return metadata;
+}
 
 export default function ShopPage() {
   const products = getCatalogProducts();
@@ -18,7 +34,7 @@ export default function ShopPage() {
 
   return (
     <>
-      <ShopHeader />
+      <ShopHeader categories={categories} />
       <Suspense fallback={<ShopCatalogFallback />}>
         <ShopCatalog products={products} categories={categories} />
       </Suspense>

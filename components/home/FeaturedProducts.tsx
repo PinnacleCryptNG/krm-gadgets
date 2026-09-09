@@ -1,6 +1,9 @@
+import Link from "next/link";
+
 import { ProductCard } from "@/components/commerce/ProductCard";
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/layout/SectionHeading";
+import { Button } from "@/components/ui/button";
 import { homeCopy } from "@/data/home";
 import type { Product } from "@/data/types";
 
@@ -28,6 +31,11 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
             </li>
           ))}
         </ul>
+        <div className="mt-8">
+          <Button asChild size="lg" variant="outline">
+            <Link href={homeCopy.featured.cta.href}>{homeCopy.featured.cta.label}</Link>
+          </Button>
+        </div>
       </Container>
     </section>
   );

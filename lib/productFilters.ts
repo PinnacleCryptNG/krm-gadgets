@@ -1,4 +1,5 @@
 import type { Category, Product, ProductCondition } from "@/data/types";
+import { shopCopy } from "@/data/shop";
 import { isProductListed } from "@/lib/commerce";
 
 export const shopSortValues = [
@@ -295,6 +296,65 @@ export function hasActiveFilters(query: ShopQuery): boolean {
     query.availability.length > 0 ||
     query.conditions.length > 0
   );
+}
+
+export type CatalogueEmptyAction = "clear-search" | "clear-filters" | "clear-all";
+
+export type CatalogueEmptyCopy = {
+  title: string;
+  body: string;
+  primary: { label: string; action: CatalogueEmptyAction };
+  secondary?: { label: string; href: string };
+};
+
+function comingSoonTitle(name: string): string {
+  if (name.toLowerCase() === "audio") {
+    return "Audio gadgets are coming soon.";
+  }
+  return `${name} are coming soon.`;
+}
+
+export function getShopEmptyCopy(
+  query: ShopQuery,
+  categories: readonly Category[],
+  catalog: readonly Product[],
+): CatalogueEmptyCopy {
+  const otherFilters =
+    query.brands.length > 0 ||
+    query.minPrice != null ||
+    query.maxPrice != null ||
+    query.availability.length > 0 ||
+    query.conditions.length > 0;
+
+  if (query.q.trim()) {
+    return {
+      title: shopCopy.emptyTitle,
+      body: shopCopy.emptySearchBody,
+      primary: { label: shopCopy.clearSearch, action: "clear-search" },
+      secondary: { label: shopCopy.viewAll, href: "/shop" },
+    };
+  }
+
+  if (query.category && !otherFilters) {
+    const inCategory = catalog.filter(
+      (product) => product.category === query.category,
+    );
+    const category = categories.find((item) => item.slug === query.category);
+    if (inCategory.length === 0 && category) {
+      return {
+        title: comingSoonTitle(category.name),
+        body: shopCopy.emptyCategoryBody,
+        primary: { label: shopCopy.viewAll, action: "clear-all" },
+      };
+    }
+  }
+
+  return {
+    title: shopCopy.emptyTitle,
+    body: shopCopy.emptyFiltersBody,
+    primary: { label: shopCopy.clearFilters, action: "clear-filters" },
+    secondary: { label: shopCopy.viewAll, href: "/shop" },
+  };
 }
 
 export function formatResultCount(count: number): string {

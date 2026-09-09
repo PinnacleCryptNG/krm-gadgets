@@ -26,13 +26,14 @@ export const site = {
 export const primaryNav: NavItem[] = [
   { label: "Shop", href: "/shop" },
   { label: "Categories", href: "/#categories" },
-  { label: "Deals", href: "/#deals" },
+  { label: "Deals", href: "/deals" },
   { label: "About", href: "/about" },
 ];
 
 export const footerNav = {
   shop: [
     { label: "Shop", href: "/shop" },
+    { label: "Deals", href: "/deals" },
     { label: "Smartphones", href: "/shop?category=smartphones" },
     { label: "Laptops", href: "/shop?category=laptops" },
     { label: "Audio", href: "/shop?category=audio" },

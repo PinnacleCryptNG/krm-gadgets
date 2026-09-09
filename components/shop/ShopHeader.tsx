@@ -1,23 +1,27 @@
-import Link from "next/link";
+import { Suspense } from "react";
 
 import { Container } from "@/components/layout/Container";
+import { PageBreadcrumb } from "@/components/layout/PageBreadcrumb";
+import { ShopBreadcrumb } from "@/components/shop/ShopBreadcrumb";
 import { shopCopy } from "@/data/shop";
+import type { Category } from "@/data/types";
 
-export function ShopHeader() {
+export function ShopHeader({ categories }: { categories: Category[] }) {
   return (
     <header className="border-b border-border bg-background">
       <Container className="py-6 md:py-8 lg:py-10">
-        <nav aria-label="Breadcrumb">
-          <ol className="flex items-center gap-2 text-sm text-muted-foreground">
-            <li>
-              <Link href="/" className="rounded-sm hover:text-foreground">
-                {shopCopy.breadcrumb.home}
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li className="text-foreground">{shopCopy.breadcrumb.shop}</li>
-          </ol>
-        </nav>
+        <Suspense
+          fallback={
+            <PageBreadcrumb
+              items={[
+                { label: shopCopy.breadcrumb.home, href: "/" },
+                { label: shopCopy.breadcrumb.shop },
+              ]}
+            />
+          }
+        >
+          <ShopBreadcrumb categories={categories} />
+        </Suspense>
         <h1
           id="shop-heading"
           className="font-heading mt-3 text-[clamp(1.5rem,1.25rem+1.2vw,2.25rem)] leading-tight font-bold text-balance md:mt-4"

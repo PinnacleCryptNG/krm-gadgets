@@ -4,7 +4,7 @@ export const homeCopy = {
     headline: "Your Next Gadget Starts Here.",
     body: "Discover smartphones, laptops, audio, wearables and accessories built for the way you live.",
     primaryCta: { label: "Shop Gadgets", href: "/shop" },
-    secondaryCta: { label: "Explore Deals", href: "/#deals" },
+    secondaryCta: { label: "Explore Deals", href: "/deals" },
     mosaic: [
       {
         src: "/products/smartphones/samsung-galaxy-s25-navy-back.webp",
@@ -35,11 +35,12 @@ export const homeCopy = {
   featured: {
     title: "Featured Gadgets",
     description: "Popular picks worth taking a closer look at.",
+    cta: { label: "View All Gadgets", href: "/shop" },
   },
   deals: {
     title: "Deals Worth Checking Out.",
     description: "Get more from your next upgrade with selected offers.",
-    cta: { label: "View All Deals", href: "/shop" },
+    cta: { label: "View All Deals", href: "/deals" },
   },
   why: {
     title: "Why Shop With KRM?",

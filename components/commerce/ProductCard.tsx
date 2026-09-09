@@ -8,6 +8,7 @@ import {
   formatPrice,
   getProductHref,
   getProductImageAlt,
+  getProductSavings,
   isProductListed,
 } from "@/lib/commerce";
 import { cn } from "@/lib/utils";
@@ -47,6 +48,7 @@ export function ProductCard({
   const listed = isProductListed(product);
   const src = product.images[0] ?? product.thumbnail;
   const fit = imageTreatment[product.category] ?? imageTreatment.accessories;
+  const savings = getProductSavings(product);
 
   const image = (
     <div className="relative block aspect-square overflow-hidden bg-white">
@@ -104,7 +106,7 @@ export function ProductCard({
             product.name
           )}
         </h3>
-        <div className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-3">
+        <div className="mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-1 pt-3">
           <p
             className={cn(
               "font-heading text-base font-bold tabular-nums sm:text-lg",
@@ -113,7 +115,7 @@ export function ProductCard({
           >
             {formatPrice(product.price, product.currency)}
           </p>
-          {product.compareAtPrice ? (
+          {product.compareAtPrice && product.compareAtPrice > product.price ? (
             <p
               className={cn(
                 "text-xs tabular-nums line-through sm:text-sm",
@@ -121,6 +123,16 @@ export function ProductCard({
               )}
             >
               {formatPrice(product.compareAtPrice, product.currency)}
+            </p>
+          ) : null}
+          {savings ? (
+            <p
+              className={cn(
+                "text-xs font-medium sm:text-sm",
+                dark ? "text-cyan" : "text-success",
+              )}
+            >
+              Save {formatPrice(savings, product.currency)}
             </p>
           ) : null}
         </div>
