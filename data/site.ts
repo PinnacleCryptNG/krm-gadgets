@@ -30,7 +30,7 @@ export const site = {
 } as const;
 
 export const primaryNav: NavItem[] = [
-  { label: "Shop", href: "/#featured" },
+  { label: "Shop", href: "/shop" },
   { label: "Categories", href: "/#categories" },
   { label: "Deals", href: "/#deals" },
   { label: "About", href: "/#why-krm" },
@@ -38,11 +38,11 @@ export const primaryNav: NavItem[] = [
 
 export const footerNav = {
   shop: [
-    { label: "Smartphones", href: "/#categories" },
-    { label: "Laptops", href: "/#categories" },
-    { label: "Audio", href: "/#categories" },
-    { label: "Wearables", href: "/#categories" },
-    { label: "Accessories", href: "/#categories" },
+    { label: "Smartphones", href: "/shop?category=smartphones" },
+    { label: "Laptops", href: "/shop?category=laptops" },
+    { label: "Audio", href: "/shop?category=audio" },
+    { label: "Wearables", href: "/shop?category=wearables" },
+    { label: "Accessories", href: "/shop?category=accessories" },
   ],
   help: [
     { label: "Delivery", href: "/#why-krm" },

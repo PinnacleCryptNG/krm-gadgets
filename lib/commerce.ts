@@ -31,6 +31,10 @@ export function hasAuthenticImagery(product: Product): boolean {
   return product.images.every((src) => !src.includes("placeholder"));
 }
 
+export function getCatalogProducts(): Product[] {
+  return products.filter((product) => hasAuthenticImagery(product));
+}
+
 export function getFeaturedProducts(): Product[] {
   return products.filter(
     (product) => product.featured && hasAuthenticImagery(product),

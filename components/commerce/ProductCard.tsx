@@ -25,7 +25,7 @@ const imageTreatment: Record<string, string> = {
 
 export type ProductCardProps = {
   product: Product;
-  href?: string;
+  href?: string | null;
   className?: string;
   tone?: "light" | "dark";
 };
@@ -36,43 +36,45 @@ export function ProductCard({
   className,
   tone = "light",
 }: ProductCardProps) {
-  const destination = href ?? `/#featured`;
+  const destination = href === null ? null : (href ?? "/#featured");
   const badge = product.badge ? badgeVariant[product.badge] : undefined;
   const dark = tone === "dark";
   const listed = isProductListed(product);
   const src = product.images[0] ?? product.thumbnail;
   const fit = imageTreatment[product.category] ?? imageTreatment.accessories;
 
+  const image = (
+    <div className="relative block aspect-square overflow-hidden bg-white">
+      <Image
+        src={src}
+        alt={product.imageAlt}
+        fill
+        sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw"
+        className={cn(fit, "transition-transform duration-200 group-hover:scale-[1.02]")}
+      />
+      {product.badge ? (
+        <Badge variant={badge} className="absolute top-2 left-2 z-10 sm:top-3 sm:left-3">
+          {product.badge}
+        </Badge>
+      ) : null}
+    </div>
+  );
+
   return (
     <article
       className={cn(
-        "group flex h-full min-w-0 flex-col overflow-hidden rounded-lg border shadow-card",
-        dark
-          ? "border-white/10 bg-white/[0.04]"
-          : "border-border bg-card",
+        "group flex h-full min-w-0 flex-col overflow-hidden rounded-lg border shadow-card transition-shadow duration-200 hover:shadow-md",
+        dark ? "border-white/10 bg-white/[0.04]" : "border-border bg-card",
         className,
       )}
     >
-      <Link
-        href={destination}
-        className="relative block aspect-square overflow-hidden bg-white"
-      >
-        <Image
-          src={src}
-          alt={product.imageAlt}
-          fill
-          sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw"
-          className={cn(
-            fit,
-            "transition-transform duration-200 group-hover:scale-[1.02]",
-          )}
-        />
-        {product.badge ? (
-          <Badge variant={badge} className="absolute top-2 left-2 z-10 sm:top-3 sm:left-3">
-            {product.badge}
-          </Badge>
-        ) : null}
-      </Link>
+      {destination ? (
+        <Link href={destination} className="relative block">
+          {image}
+        </Link>
+      ) : (
+        image
+      )}
 
       <div className="flex flex-1 flex-col px-3 pt-3 pb-3 sm:px-4 sm:pt-4 sm:pb-4">
         <p
@@ -89,9 +91,13 @@ export function ProductCard({
             dark && "text-white",
           )}
         >
-          <Link href={destination} className="rounded-sm hover:text-primary">
-            {product.name}
-          </Link>
+          {destination ? (
+            <Link href={destination} className="rounded-sm hover:text-primary">
+              {product.name}
+            </Link>
+          ) : (
+            product.name
+          )}
         </h3>
         <div className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-3">
           <p
@@ -119,7 +125,9 @@ export function ProductCard({
             dark ? "text-white/40" : "text-muted-foreground/80",
           )}
         >
-          {listed ? "Demo listing" : "Unavailable"}
+          <span>{listed ? "In stock" : "Out of stock"}</span>
+          <span aria-hidden="true"> · </span>
+          <span>Demo listing</span>
         </p>
         <AddToCartButton
           productId={product.id}

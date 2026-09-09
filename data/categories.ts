@@ -7,7 +7,7 @@ export const categories: Category[] = [
     label: "Android & iOS",
     description: "Flagship and everyday phones.",
     productCount: 8,
-    href: "#featured",
+    href: "/shop?category=smartphones",
     icon: "smartphone",
   },
   {
@@ -16,7 +16,7 @@ export const categories: Category[] = [
     label: "Work & study",
     description: "Portable machines for work and school.",
     productCount: 6,
-    href: "#featured",
+    href: "/shop?category=laptops",
     icon: "laptop",
   },
   {
@@ -25,7 +25,7 @@ export const categories: Category[] = [
     label: "Read & create",
     description: "Screens for notes, media, and drawing.",
     productCount: 4,
-    href: "#featured",
+    href: "/shop?category=tablets",
     icon: "tablet",
   },
   {
@@ -34,7 +34,7 @@ export const categories: Category[] = [
     label: "Listen in",
     description: "Headphones, earbuds, and speakers.",
     productCount: 7,
-    href: "#featured",
+    href: "/shop?category=audio",
     icon: "headphones",
   },
   {
@@ -43,7 +43,7 @@ export const categories: Category[] = [
     label: "On the wrist",
     description: "Watches and fitness trackers.",
     productCount: 5,
-    href: "#featured",
+    href: "/shop?category=wearables",
     icon: "watch",
   },
   {
@@ -52,7 +52,7 @@ export const categories: Category[] = [
     label: "Power & setup",
     description: "Chargers, mice, and everyday extras.",
     productCount: 9,
-    href: "#featured",
+    href: "/shop?category=accessories",
     icon: "cable",
   },
   {
@@ -61,7 +61,7 @@ export const categories: Category[] = [
     label: "Play ready",
     description: "Controllers and play accessories.",
     productCount: 3,
-    href: "#deals",
+    href: "/shop?category=gaming",
     icon: "gamepad",
   },
 ];

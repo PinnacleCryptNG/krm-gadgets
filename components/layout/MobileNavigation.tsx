@@ -57,7 +57,11 @@ export function MobileNavigation() {
         </SheetHeader>
 
         <div className="border-b border-border px-4 py-4">
-          <SearchBar id="mobile-search" placeholder="Search devices…" />
+          <SearchBar
+            id="mobile-search"
+            action="/shop"
+            placeholder="Search phones, laptops, audio..."
+          />
         </div>
 
         <nav aria-label="Mobile" className="flex flex-col p-2">

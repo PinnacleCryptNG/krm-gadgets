@@ -1,8 +1,9 @@
+import { Suspense } from "react";
 import Link from "next/link";
 
 import { Logo } from "@/components/branding/Logo";
 import { CartButton } from "@/components/commerce/CartButton";
-import { SearchBar } from "@/components/commerce/SearchBar";
+import { HeaderSearchBar, SearchBar } from "@/components/commerce/SearchBar";
 import { Container } from "@/components/layout/Container";
 import { MobileNavigation } from "@/components/layout/MobileNavigation";
 import { primaryNav } from "@/data/site";
@@ -37,7 +38,11 @@ export function Header() {
             ))}
           </nav>
           <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-3">
-            <SearchBar className="w-full max-w-sm" />
+            <Suspense
+              fallback={<SearchBar action="/shop" className="w-full max-w-sm" />}
+            >
+              <HeaderSearchBar className="w-full max-w-sm" />
+            </Suspense>
             <CartButton />
           </div>
         </div>

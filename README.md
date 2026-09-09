@@ -4,7 +4,7 @@ Static demo storefront for a Nigerian gadget retailer.
 
 **KRM Gadgets** — Smart Tech. Better Choices.
 
-This repository currently contains the brand system and a static homepage demo. Catalog pages, checkout, and production integrations are not in this stage. Product photography uses local manufacturer assets where sourced; remaining items use labelled placeholders.
+This repository contains the brand system, a static homepage, and a client-side Shop catalogue. Checkout, product detail pages, and production integrations are not in this stage. The catalogue only shows products with verified authentic photography.
 
 ## Stack
 
@@ -21,7 +21,7 @@ npm install
 npm run dev
 ```
 
-The app serves at [http://localhost:43125](http://localhost:43125).
+The app serves at [http://localhost:43125](http://localhost:43125). Open `/` for the homepage and `/shop` for the product catalogue.
 
 ```bash
 npm run build
@@ -63,4 +63,4 @@ public/products/ local product photography by category
 
 ## Constraints
 
-This is a static demo. Do not connect a database, Supabase, Firebase, Paystack, Flutterwave, WhatsApp sending, email, authentication, or analytics in this stage.
+This is a static demo. Do not connect a database, Supabase, Firebase, Paystack, Flutterwave, WhatsApp sending, email, authentication, or analytics in this stage. Catalogue search and filters run in the browser against `data/products.ts`.

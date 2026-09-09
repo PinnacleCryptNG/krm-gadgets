@@ -3,7 +3,7 @@ export const homeCopy = {
     eyebrow: "KRM Gadgets",
     headline: "Your Next Gadget Starts Here.",
     body: "Discover smartphones, laptops, audio, wearables and accessories built for the way you live.",
-    primaryCta: { label: "Shop Gadgets", href: "/#categories" },
+    primaryCta: { label: "Shop Gadgets", href: "/shop" },
     secondaryCta: { label: "Explore Deals", href: "/#deals" },
     mosaic: [
       {
@@ -45,7 +45,7 @@ export const homeCopy = {
   deals: {
     title: "Deals Worth Checking Out.",
     description: "Get more from your next upgrade with selected offers.",
-    cta: { label: "View All Deals", href: "/deals" },
+    cta: { label: "View All Deals", href: "/shop" },
   },
   why: {
     title: "Why Shop With KRM?",
