@@ -7,7 +7,7 @@ import { marketingMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = marketingMetadata(
   `About ${business.name}`,
-  `${business.name} is a Nigerian gadget retailer built around making modern technology easier to discover, compare and buy.`,
+  `${business.name} makes modern technology easier to discover, compare and buy.`,
 );
 
 export default function AboutPage() {

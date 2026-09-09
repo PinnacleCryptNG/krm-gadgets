@@ -1,4 +1,7 @@
-import { business, getSocialNetworks } from "@/data/business";
+import {
+  business,
+  getPublishedSocials,
+} from "@/data/business";
 import type { NavItem, SocialNetwork } from "@/data/types";
 
 export const site = {
@@ -9,18 +12,7 @@ export const site = {
   url: business.url,
   locale: business.locale,
   announcement: business.announcement,
-  support: {
-    email: business.email.value,
-    phoneDisplay: business.phone.value,
-    phoneHref: business.phone.href,
-    hours: business.openingHours.value,
-    placeholder: business.email.placeholder,
-  },
-  location: {
-    placeholder: business.address.placeholder,
-    country: "Nigeria",
-  },
-  social: getSocialNetworks() as readonly SocialNetwork[],
+  social: getPublishedSocials() as readonly SocialNetwork[],
 } as const;
 
 export const primaryNav: NavItem[] = [

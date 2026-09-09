@@ -50,8 +50,8 @@ export type Product = {
    * until authentic product photography is available.
    */
   merchandise: boolean;
-  /** Demo catalog only — not a live stock claim. */
-  demo: true;
+  /** Demo catalogue SKU — not live inventory. */
+  isDemo: true;
 };
 
 export type ProductImageSourceType = "official-manufacturer" | "placeholder";
@@ -68,6 +68,8 @@ export type ProductImageSource = {
   manufacturer: string;
   sourceType: ProductImageSourceType;
   sourceUrl: string;
+  /** Internal provenance flag — never shown on the storefront. */
+  verified: boolean;
   assetDescription?: string;
   source?: string;
   images?: ProductImageSourceAsset[];
@@ -92,28 +94,31 @@ export type NavItem = {
 export type SocialNetwork = {
   id: SocialNetworkId;
   label: string;
-  /** Null until a real account is supplied. */
-  href: string | null;
-  status: ContentStatus;
+  href: string;
 };
 
 export type ContentStatus = "live" | "placeholder";
 
-export type SocialNetworkId = "instagram" | "tiktok" | "facebook" | "x";
+export type SocialNetworkId = "instagram" | "facebook" | "tiktok" | "x";
 
-export type BusinessField = {
-  label: string;
+export type ConfigurableField = {
   value: string | null;
-  href: string | null;
   status: ContentStatus;
-  placeholder: string;
+};
+
+export type ContactFieldId = "phone" | "whatsapp" | "email" | "address" | "hours";
+
+export type ContactFieldView = {
+  id: ContactFieldId;
+  label: string;
+  display: string;
+  href: string | null;
 };
 
 export type PolicySection = {
   id: string;
   title: string;
   body: string;
-  status: ContentStatus;
 };
 
 export type TrustSignal = {

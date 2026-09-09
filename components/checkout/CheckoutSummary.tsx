@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 
-import { DemoCheckoutNotice } from "@/components/checkout/DemoCheckoutNotice";
+import { DemoNotice } from "@/components/ui/DemoNotice";
 import { useCart } from "@/components/cart/CartProvider";
 import {
   formatPrice,
@@ -57,7 +57,7 @@ export function CheckoutSummary() {
         </p>
       </div>
       <div className="mt-3">
-        <DemoCheckoutNotice message="Demo checkout — no payment or order will be processed." />
+        <DemoNotice id="checkout" variant="inline" />
       </div>
     </aside>
   );

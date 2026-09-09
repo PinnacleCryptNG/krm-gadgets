@@ -1,10 +1,10 @@
 # KRM Gadgets
 
-Static demo storefront for a Nigerian gadget retailer.
+Static demo storefront for a prospective Nigerian gadget retailer.
 
 **KRM Gadgets** — Smart Tech. Better Choices.
 
-This repository contains the brand system, homepage, Shop catalogue, product detail pages, a client-side cart with a demo checkout preview, and static trust/support pages. Payment is not connected. The catalogue only shows products with verified official manufacturer photography.
+This repository is a polished, client-ready preview. Payment, inventory, orders, messaging, and live business details are not connected yet. Unknown information lives in one file so it can be replaced without touching page components.
 
 ## Stack
 
@@ -49,6 +49,19 @@ npm run build
 npm start
 ```
 
+## Updating business details
+
+Edit `data/business.ts`. Set a field's `value` and change `status` to `"live"`. Components then show the real copy and build the right links:
+
+- `contact.phone` → `tel:`
+- `contact.whatsapp` → `https://wa.me/...`
+- `contact.email` → `mailto:`
+- `socials.*` → external profile URLs
+
+Leave a value as `null` with `status: "placeholder"` to keep the polished “Details coming soon” / “To be confirmed” copy from `data/notices.ts`.
+
+Customer-facing demo disclosures (cart, checkout, pricing, footer) live in `data/notices.ts` and render through `components/ui/DemoNotice.tsx`.
+
 ## Brand assets
 
 Vector logos live in `public/brand/`:
@@ -72,15 +85,17 @@ Colors, type, spacing, radius, shadows, motion, and container widths are defined
 ```
 app/            routes and global styles
 components/     reusable UI (layout, branding, commerce, cart, checkout, product, shop, trust, support)
-data/           static catalog, business/contact config, product sources, and site copy
+data/           static catalog, business config, notices, product sources, and site copy
 lib/            tokens, utils, commerce boundary, cart helpers, SEO helpers
 public/brand/   logo system
 public/products/ local product photography by category
 ```
 
-`data/products.ts` is the single source of truth for catalogue copy, prices, and image paths.
+`data/products.ts` is the demo catalogue. Prices and stock are sample data (`isDemo: true`), not live inventory.
 
-`data/business.ts` is the single source of truth for brand, contact, social, delivery, warranty, and returns copy. Unavailable details are marked `status: "placeholder"` and must not be invented in components.
+`data/business.ts` is the single source of truth for brand, contact, social, delivery, warranty, and returns. Do not invent missing details in components.
+
+`data/notices.ts` is the single source of truth for placeholder wording and demo disclosures.
 
 `data/productSources.ts` documents the official manufacturer origin of every product image. Those URLs are not shown on the storefront.
 
@@ -88,4 +103,4 @@ public/products/ local product photography by category
 
 ## Constraints
 
-This is a static demo. Do not connect a database, Supabase, Firebase, Paystack, Flutterwave, WhatsApp sending, email, authentication, or analytics in this stage. Catalogue search and filters run in the browser against `data/products.ts`. Checkout fields do not submit. The contact form does not send messages. WhatsApp remains demo-only. Do not invent phone numbers, social handles, delivery fees, or warranty periods.
+This is a static demo. Do not connect a database, Supabase, Firebase, Paystack, Flutterwave, WhatsApp sending, email, authentication, or analytics in this stage. Catalogue search and filters run in the browser against `data/products.ts`. Checkout fields do not submit. The contact form does not send messages. WhatsApp only opens `wa.me` when `business.contact.whatsapp` is live. Do not invent phone numbers, social handles, delivery fees, or warranty periods.

@@ -39,7 +39,7 @@ export const homeCopy = {
   },
   deals: {
     title: "Deals Worth Checking Out.",
-    description: "Get more from your next upgrade with selected offers.",
+    description: "Selected offers from the catalogue.",
     cta: { label: "View All Deals", href: "/deals" },
   },
   why: {

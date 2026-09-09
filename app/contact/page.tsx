@@ -9,7 +9,7 @@ import { marketingMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = marketingMetadata(
   `Contact ${business.name}`,
-  `Contact ${business.name}. Phone, WhatsApp, email, and social accounts will be added before launch.`,
+  `Contact ${business.name}. Phone, WhatsApp, email, and social links will be published before launch.`,
 );
 
 export default function ContactPage() {

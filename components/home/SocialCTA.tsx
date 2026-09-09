@@ -26,7 +26,9 @@ export function SocialCTA() {
           {socials.map((network) => (
             <li key={network.id}>
               <a
-                href={network.href ?? undefined}
+                href={network.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center rounded-lg border border-border bg-card px-4 text-sm font-medium hover:bg-muted"
               >
                 {network.label}

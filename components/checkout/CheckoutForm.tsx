@@ -2,14 +2,15 @@
 
 import { useId, useState, type FormEvent } from "react";
 
-import { DemoCheckoutNotice } from "@/components/checkout/DemoCheckoutNotice";
+import { DemoNotice } from "@/components/ui/DemoNotice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useCart } from "@/components/cart/CartProvider";
+import { demoNotices } from "@/data/notices";
 
 export function CheckoutForm() {
   const { isEmpty } = useCart();
-  const [submitted, setSubmitted] = useState(false);
+  const [announced, setAnnounced] = useState(false);
   const ids = {
     name: useId(),
     email: useId(),
@@ -21,7 +22,7 @@ export function CheckoutForm() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (isEmpty) return;
-    setSubmitted(true);
+    setAnnounced(true);
   }
 
   return (
@@ -47,13 +48,12 @@ export function CheckoutForm() {
         <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={isEmpty}>
           Continue to Payment
         </Button>
-        {submitted ? (
-          <DemoCheckoutNotice />
-        ) : (
-          <p className="text-xs text-muted-foreground">
-            Fields are for presentation only. Nothing is sent or stored.
+        <DemoNotice id="checkout" variant="inline" />
+        {announced ? (
+          <p className="sr-only" role="status">
+            {demoNotices.checkout}
           </p>
-        )}
+        ) : null}
       </div>
     </form>
   );

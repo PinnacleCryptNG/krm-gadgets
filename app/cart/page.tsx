@@ -5,7 +5,7 @@ import { noIndexMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = noIndexMetadata(
   "Cart",
-  "Review the gadgets in your KRM Gadgets cart. Demo checkout — no payment or order will be processed.",
+  "Review the gadgets in your KRM Gadgets cart. Products and prices are for demonstration.",
 );
 
 export default function CartPage() {

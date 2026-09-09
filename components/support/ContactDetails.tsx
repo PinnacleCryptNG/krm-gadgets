@@ -1,10 +1,5 @@
-import {
-  comingSoonLabel,
-  contactCopy,
-  detailsToBeAdded,
-  getContactFields,
-  getPublishedSocials,
-} from "@/data/business";
+import { getContactFields, getPublishedSocials } from "@/data/business";
+import { placeholders } from "@/data/notices";
 
 export function ContactDetails() {
   const fields = getContactFields();
@@ -13,41 +8,41 @@ export function ContactDetails() {
   return (
     <div className="grid gap-6">
       <ul className="grid gap-4 sm:grid-cols-2">
-        {fields.map((field) => {
-          const live = field.status === "live" && field.value;
-          return (
-            <li
-              key={field.label}
-              className="rounded-lg border border-border bg-card p-4"
-            >
-              <p className="text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
-                {field.label}
-              </p>
-              {live && field.href ? (
-                <a href={field.href} className="mt-2 block text-sm font-medium hover:text-primary">
-                  {field.value}
-                </a>
-              ) : live ? (
-                <p className="mt-2 text-sm font-medium">{field.value}</p>
-              ) : (
-                <p className="mt-2 text-sm text-muted-foreground">
-                  <span className="block font-medium text-foreground">{comingSoonLabel}</span>
-                  <span className="mt-1 block">{detailsToBeAdded}</span>
-                </p>
-              )}
-            </li>
-          );
-        })}
+        {fields.map((field) => (
+          <li
+            key={field.id}
+            className="rounded-lg border border-border bg-card p-4"
+          >
+            <p className="text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
+              {field.label}
+            </p>
+            {field.href ? (
+              <a
+                href={field.href}
+                className="mt-2 block text-sm font-medium hover:text-primary"
+                {...(field.id === "whatsapp"
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+              >
+                {field.display}
+              </a>
+            ) : (
+              <p className="mt-2 text-sm font-medium text-foreground/80">{field.display}</p>
+            )}
+          </li>
+        ))}
       </ul>
 
-      <section className="rounded-lg border border-border bg-card p-4">
-        <h2 className="font-heading text-base font-semibold">Social Media</h2>
-        {socials.length > 0 ? (
+      {socials.length > 0 ? (
+        <section className="rounded-lg border border-border bg-card p-4">
+          <h2 className="font-heading text-base font-semibold">Social Media</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {socials.map((network) => (
               <li key={network.id}>
                 <a
-                  href={network.href ?? undefined}
+                  href={network.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center rounded-md border border-border px-3 text-sm font-medium hover:bg-muted"
                 >
                   {network.label}
@@ -55,13 +50,10 @@ export function ContactDetails() {
               </li>
             ))}
           </ul>
-        ) : (
-          <p className="mt-2 text-sm text-muted-foreground">
-            <span className="block font-medium text-foreground">{comingSoonLabel}</span>
-            <span className="mt-1 block">{contactCopy.socialPlaceholder}</span>
-          </p>
-        )}
-      </section>
+        </section>
+      ) : (
+        <p className="text-xs text-muted-foreground/80">{placeholders.socialLinks}</p>
+      )}
     </div>
   );
 }

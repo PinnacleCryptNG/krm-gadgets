@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Logo } from "@/components/branding/Logo";
 import { Container } from "@/components/layout/Container";
+import { DemoNotice } from "@/components/ui/DemoNotice";
 import { business, getPublishedSocials } from "@/data/business";
 import { footerNav } from "@/data/site";
 
@@ -24,27 +25,28 @@ export function Footer() {
           <FooterColumn title="Company" items={footerNav.company} />
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-white/65 sm:flex-row sm:items-start sm:justify-between">
-          <div className="space-y-1">
-            <p>{business.address.placeholder}</p>
-            <p>{business.email.placeholder}</p>
+        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-white/65 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-xl space-y-2">
             {socials.length > 0 ? (
-              <ul className="flex flex-wrap gap-x-4 gap-y-1 pt-2">
+              <ul className="flex flex-wrap gap-x-4 gap-y-1">
                 {socials.map((network) => (
                   <li key={network.id}>
-                    <a href={network.href ?? undefined} className="hover:text-white">
+                    <a
+                      href={network.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-white"
+                    >
                       {network.label}
                     </a>
                   </li>
                 ))}
               </ul>
-            ) : (
-              <p>Social accounts will be linked here.</p>
-            )}
+            ) : null}
+            <DemoNotice id="footer" variant="footer" />
+            <DemoNotice id="siteProvisional" variant="footer" className="text-white/35" />
           </div>
-          <p>
-            © {new Date().getFullYear()} {business.name}
-          </p>
+          <p>© {new Date().getFullYear()} {business.name}</p>
         </div>
       </Container>
     </footer>

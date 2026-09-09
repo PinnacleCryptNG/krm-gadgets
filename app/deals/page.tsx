@@ -5,6 +5,7 @@ import { DealsCatalog } from "@/components/deals/DealsCatalog";
 import { Container } from "@/components/layout/Container";
 import { PageBreadcrumb } from "@/components/layout/PageBreadcrumb";
 import { EmptyState } from "@/components/shop/EmptyState";
+import { DemoNotice } from "@/components/ui/DemoNotice";
 import { business } from "@/data/business";
 import { dealsCopy } from "@/data/deals";
 import { getDealCategories, getDealProducts } from "@/lib/commerce";
@@ -38,7 +39,7 @@ export default function DealsPage() {
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
           {dealsCopy.description}
         </p>
-        <p className="mt-2 text-xs text-muted-foreground/80">{dealsCopy.disclosure}</p>
+        <DemoNotice id="deals" variant="subtle" className="mt-2" />
       </header>
 
       {products.length === 0 ? (

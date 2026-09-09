@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { AddToCartButton } from "@/components/commerce/AddToCartButton";
 import { Badge } from "@/components/ui/badge";
+import { demoNotices } from "@/data/notices";
 import type { Product } from "@/data/types";
 import {
   formatPrice,
@@ -144,7 +145,7 @@ export function ProductCard({
         >
           <span>{listed ? "In stock" : "Out of stock"}</span>
           <span aria-hidden="true"> · </span>
-          <span>Demo listing</span>
+          <span>{demoNotices.listing}</span>
         </p>
         <AddToCartButton
           productId={product.id}

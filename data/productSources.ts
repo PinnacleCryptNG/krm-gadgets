@@ -13,6 +13,7 @@ export const productSources: ProductImageSource[] = [
     manufacturer: "Samsung",
     sourceType: "official-manufacturer",
     sourceUrl: "https://news.samsung.com/medialibrary/global/photo/59213",
+    verified: true,
     assetDescription: "Galaxy S25 Navy official press still",
     source: "Samsung Newsroom Global Media Library / Samsung UK Scene7",
     images: [
@@ -50,6 +51,7 @@ export const productSources: ProductImageSource[] = [
     manufacturer: "Google",
     sourceType: "placeholder",
     sourceUrl: "https://store.google.com/product/pixel_9",
+    verified: false,
     assetDescription: "Placeholder — official Pixel 9 porcelain packshot not sourced",
     source: "Placeholder",
     notes:
@@ -61,6 +63,7 @@ export const productSources: ProductImageSource[] = [
     sourceType: "official-manufacturer",
     sourceUrl:
       "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mba_13_m3_2024_hero.png",
+    verified: true,
     assetDescription: "13-inch MacBook Air with M3, Silver, open front view",
     source: "Apple Support tech specifications",
     images: [
@@ -81,6 +84,7 @@ export const productSources: ProductImageSource[] = [
     sourceType: "official-manufacturer",
     sourceUrl:
       "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/ipad-air-11-inch-m2.png",
+    verified: true,
     assetDescription: "iPad Air 11-inch (M2) Blue official tech-spec render",
     source: "Apple Support tech specifications",
     images: [
@@ -100,6 +104,7 @@ export const productSources: ProductImageSource[] = [
     manufacturer: "Sony",
     sourceType: "official-manufacturer",
     sourceUrl: "https://www.sony.jp/products/picture/WH-1000XM5.jpg",
+    verified: true,
     assetDescription: "Official WH-1000XM5 Black packshot",
     source: "Sony Japan official product photography",
     images: [
@@ -125,6 +130,7 @@ export const productSources: ProductImageSource[] = [
     sourceType: "placeholder",
     sourceUrl:
       "https://news.samsung.com/global/samsungs-expanded-wearables-portfolio-unlocks-intelligent-health-experiences-for-all",
+    verified: false,
     assetDescription: "Placeholder — official Watch7 studio render not sourced",
     source: "Placeholder",
     notes:
@@ -135,6 +141,7 @@ export const productSources: ProductImageSource[] = [
     manufacturer: "Samsung",
     sourceType: "placeholder",
     sourceUrl: "https://news.samsung.com/global/tag/galaxy-buds3-pro",
+    verified: false,
     assetDescription: "Placeholder — official Buds3 Pro packshot not sourced",
     source: "Placeholder",
     notes: "Newsroom interview photos were lifestyle/group shots, not a clean product packshot.",
@@ -145,6 +152,7 @@ export const productSources: ProductImageSource[] = [
     sourceType: "official-manufacturer",
     sourceUrl:
       "https://resource.logitech.com/content/dam/logitech/en/products/mice/mx-master-3s/2025-update/mx-master-3s-bluetooth-edition-left-front-view-graphite-new-8.png",
+    verified: true,
     assetDescription: "MX Master 3S Graphite official 3/4 studio render",
     source: "Logitech official product media",
     images: [
@@ -178,6 +186,7 @@ export const productSources: ProductImageSource[] = [
     sourceType: "official-manufacturer",
     sourceUrl:
       "https://www.samsung.com/sg/smartphones/galaxy-a/galaxy-a56-5g-awesome-graphite-128gb-sm-a566bzksxsp/",
+    verified: true,
     assetDescription: "Galaxy A56 5G Awesome Graphite official product packshot",
     source: "Samsung official product page",
     images: [
@@ -204,6 +213,7 @@ export const productSources: ProductImageSource[] = [
     manufacturer: "Anker",
     sourceType: "placeholder",
     sourceUrl: "https://www.anker.com/products/a1289",
+    verified: false,
     assetDescription: "Placeholder — clean Anker 737 packshot not sourced",
     source: "Placeholder",
     notes:
@@ -215,6 +225,7 @@ export const productSources: ProductImageSource[] = [
     sourceType: "official-manufacturer",
     sourceUrl:
       "https://gmedia.playstation.com/is/image/SIEPDC/dualsense-controller-image-block-01-ps5-26jun20",
+    verified: true,
     assetDescription: "Official DualSense White studio packshot",
     source: "PlayStation official product media",
     images: [

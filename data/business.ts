@@ -1,5 +1,8 @@
+import { placeholders, policyCopy } from "@/data/notices";
 import type {
-  BusinessField,
+  ConfigurableField,
+  ContactFieldId,
+  ContactFieldView,
   ContentStatus,
   FaqItem,
   PolicySection,
@@ -9,232 +12,239 @@ import type {
 } from "@/data/types";
 
 /**
- * Central KRM Gadgets business configuration.
+ * Single source of truth for KRM Gadgets business details.
  *
- * Insert verified client details here. Components read this file and should
- * not hardcode phone numbers, addresses, policies, or social URLs.
+ * How to go live with a field:
+ * 1. Set `value` to the real information.
+ * 2. Set `status` to `"live"`.
+ *
+ * Components read this file. Do not hardcode phone numbers, emails,
+ * addresses, social URLs, delivery fees, or policy terms in the UI.
+ *
+ * Socials take a full URL (or `null`). Contact links are built automatically:
+ * phone → tel:, WhatsApp → wa.me, email → mailto:.
  */
+function field(value: string | null = null, status: ContentStatus = "placeholder"): ConfigurableField {
+  return { value, status };
+}
+
 export const business = {
   name: "KRM Gadgets",
   tagline: "Smart Tech. Better Choices.",
   description:
-    "KRM Gadgets is a Nigerian gadget retailer for phones, laptops, audio, and wearables, with clear Naira pricing.",
+    "KRM Gadgets makes modern technology easier to discover, compare and buy — from smartphones and computers to audio, gaming and everyday accessories.",
   footerBlurb:
-    "Phones, laptops, audio, and accessories — chosen with clear prices.",
+    "Phones, laptops, audio, and accessories — presented with clear Naira prices.",
   url: "https://krmgadgets.ng",
   locale: "en-NG",
   announcement: "Smart Tech. Better Choices.",
   positioning:
     "KRM Gadgets is built around making modern technology easier to discover, compare and buy.",
-  phone: {
-    label: "Phone",
-    value: null,
-    href: null,
-    status: "placeholder",
-    placeholder: "Contact details will be added before launch.",
-  } satisfies BusinessField,
-  whatsapp: {
-    label: "WhatsApp",
-    value: null,
-    href: null,
-    status: "placeholder",
-    placeholder: "A WhatsApp number will be published before launch.",
-  } satisfies BusinessField,
-  email: {
-    label: "Email",
-    value: null,
-    href: null,
-    status: "placeholder",
-    placeholder: "Contact details will be added before launch.",
-  } satisfies BusinessField,
-  address: {
-    label: "Location",
-    value: null,
-    href: null,
-    status: "placeholder",
-    placeholder: "Store address will be added before launch.",
-  } satisfies BusinessField,
-  openingHours: {
-    label: "Opening Hours",
-    value: null,
-    href: null,
-    status: "placeholder",
-    placeholder: "Opening hours will be published before launch.",
-  } satisfies BusinessField,
+  positioningDetail:
+    "From smartphones and computers to audio, gaming and everyday accessories, the storefront is designed to make finding the right technology simple.",
+
+  contact: {
+    phone: field(),
+    whatsapp: field(),
+    email: field(),
+    address: field(),
+    hours: field(),
+  },
+
   socials: {
-    instagram: {
-      id: "instagram",
-      label: "Instagram",
-      href: null,
-      status: "placeholder",
-    },
-    facebook: {
-      id: "facebook",
-      label: "Facebook",
-      href: null,
-      status: "placeholder",
-    },
-    tiktok: {
-      id: "tiktok",
-      label: "TikTok",
-      href: null,
-      status: "placeholder",
-    },
-    x: {
-      id: "x",
-      label: "X",
-      href: null,
-      status: "placeholder",
-    },
-  } satisfies Record<SocialNetworkId, SocialNetwork>,
+    instagram: null,
+    facebook: null,
+    tiktok: null,
+    x: null,
+  } as Record<SocialNetworkId, string | null>,
+
+  delivery: {
+    areas: field(),
+    fees: field(),
+    timeline: field(),
+  },
+
+  warranty: {
+    information: field(),
+  },
+
+  returns: {
+    information: field(),
+  },
+
   trust: [
     {
-      id: "genuine",
+      id: "catalogue",
       icon: "shield",
-      title: "Genuine Products",
-      body: "Product authenticity information will be confirmed by KRM.",
+      title: "Thoughtful Catalogue",
+      body: "Browse phones, computers, audio, gaming and accessories with clear product pages.",
       status: "placeholder",
     },
     {
       id: "warranty",
       icon: "warranty",
       title: "Warranty",
-      body: "Warranty information will be published before launch.",
+      body: "Warranty terms will be confirmed for each product before launch.",
       status: "placeholder",
     },
     {
       id: "checkout",
       icon: "lock",
-      title: "Secure Checkout",
-      body: "Secure payment integration will be connected before launch.",
+      title: "Checkout",
+      body: "Payment will be connected before launch. This preview does not process orders.",
       status: "placeholder",
     },
     {
       id: "delivery",
       icon: "truck",
       title: "Delivery",
-      body: "Delivery coverage and timelines will be confirmed by KRM.",
+      body: "Delivery areas will be confirmed with KRM Gadgets before launch.",
       status: "placeholder",
     },
   ] satisfies TrustSignal[],
-  delivery: {
-    title: "Delivery Information",
-    intro:
-      "This page will hold KRM Gadgets delivery coverage, timelines, and fees once those details are confirmed.",
+};
+
+const CONTACT_LABELS: Record<ContactFieldId, string> = {
+  phone: "Phone",
+  whatsapp: "WhatsApp",
+  email: "Email",
+  address: "Location",
+  hours: "Opening Hours",
+};
+
+const SOCIAL_LABELS: Record<SocialNetworkId, string> = {
+  instagram: "Instagram",
+  facebook: "Facebook",
+  tiktok: "TikTok",
+  x: "X",
+};
+
+export function isLiveField(field: ConfigurableField): field is ConfigurableField & { value: string } {
+  return field.status === "live" && Boolean(field.value);
+}
+
+export function resolveField(field: ConfigurableField, fallback: string): string {
+  if (isLiveField(field)) {
+    return field.value;
+  }
+  return fallback;
+}
+
+export function getPhoneHref(value: string): string {
+  return `tel:${value.replace(/[^\d+]/g, "")}`;
+}
+
+export function getEmailHref(value: string): string {
+  return `mailto:${value.trim()}`;
+}
+
+export function getWhatsAppHref(value: string, text?: string): string {
+  const digits = value.replace(/\D/g, "");
+  const url = new URL(`https://wa.me/${digits}`);
+  if (text) {
+    url.searchParams.set("text", text);
+  }
+  return url.toString();
+}
+
+export function getContactHref(id: ContactFieldId, value: string, text?: string): string | null {
+  switch (id) {
+    case "phone":
+      return getPhoneHref(value);
+    case "whatsapp":
+      return getWhatsAppHref(value, text);
+    case "email":
+      return getEmailHref(value);
+    default:
+      return null;
+  }
+}
+
+export function getContactFields(): ContactFieldView[] {
+  return (Object.keys(CONTACT_LABELS) as ContactFieldId[]).map((id) => {
+    const item = business.contact[id];
+    const live = isLiveField(item);
+    return {
+      id,
+      label: CONTACT_LABELS[id],
+      display: live ? item.value : placeholders.contact[id],
+      href: live ? getContactHref(id, item.value) : null,
+    };
+  });
+}
+
+export function getPublishedSocials(): SocialNetwork[] {
+  return (Object.keys(SOCIAL_LABELS) as SocialNetworkId[]).flatMap((id) => {
+    const href = business.socials[id];
+    if (!href) {
+      return [];
+    }
+    return [{ id, label: SOCIAL_LABELS[id], href }];
+  });
+}
+
+export function getDeliveryContent(): { title: string; intro: string; sections: PolicySection[] } {
+  return {
+    title: "Delivery",
+    intro: policyCopy.delivery.intro,
     sections: [
       {
         id: "areas",
         title: "Delivery Areas",
-        body: "Delivery areas will be confirmed by KRM Gadgets.",
-        status: "placeholder",
-      },
-      {
-        id: "times",
-        title: "Delivery Times",
-        body: "Delivery timelines will be published before launch.",
-        status: "placeholder",
+        body: resolveField(business.delivery.areas, policyCopy.delivery.areas),
       },
       {
         id: "fees",
         title: "Delivery Fees",
-        body: "Delivery fees will be calculated during the live checkout implementation.",
-        status: "placeholder",
+        body: resolveField(business.delivery.fees, policyCopy.delivery.fees),
       },
       {
-        id: "processing",
-        title: "Order Processing",
-        body: "Order processing steps will be published before launch.",
-        status: "placeholder",
+        id: "timeline",
+        title: "Delivery Timelines",
+        body: resolveField(business.delivery.timeline, policyCopy.delivery.timeline),
       },
-      {
-        id: "pickup",
-        title: "Pickup",
-        body: "Pickup options will be confirmed by KRM Gadgets.",
-        status: "placeholder",
-      },
-    ] satisfies PolicySection[],
-  },
-  warranty: {
+    ],
+  };
+}
+
+export function getWarrantyContent(): { title: string; intro: string; sections: PolicySection[] } {
+  const information = business.warranty.information;
+  if (isLiveField(information)) {
+    return {
+      title: "Warranty",
+      intro: information.value,
+      sections: [],
+    };
+  }
+  return {
     title: "Warranty",
-    intro:
-      "Warranty terms vary by product and will be confirmed by KRM Gadgets. This page is ready for the live policy.",
-    sections: [
-      {
-        id: "coverage",
-        title: "Warranty Coverage",
-        body: "Warranty coverage will be confirmed by KRM Gadgets before launch.",
-        status: "placeholder",
-      },
-      {
-        id: "period",
-        title: "Warranty Period",
-        body: "Warranty terms vary by product and will be confirmed by KRM Gadgets.",
-        status: "placeholder",
-      },
-      {
-        id: "covered",
-        title: "What Is Covered",
-        body: "Covered issues will be listed here once KRM publishes the warranty policy.",
-        status: "placeholder",
-      },
-      {
-        id: "not-covered",
-        title: "What Is Not Covered",
-        body: "Exclusions will be listed here once KRM publishes the warranty policy.",
-        status: "placeholder",
-      },
-      {
-        id: "claim",
-        title: "How To Make A Claim",
-        body: "Claim steps will be published before launch. Until then, use the contact page to reach KRM Gadgets.",
-        status: "placeholder",
-      },
-    ] satisfies PolicySection[],
-  },
-  returns: {
+    intro: policyCopy.warranty.intro,
+    sections: [...policyCopy.warranty.sections],
+  };
+}
+
+export function getReturnsContent(): { title: string; intro: string; sections: PolicySection[] } {
+  const information = business.returns.information;
+  if (isLiveField(information)) {
+    return {
+      title: "Returns & Exchanges",
+      intro: information.value,
+      sections: [],
+    };
+  }
+  return {
     title: "Returns & Exchanges",
-    intro:
-      "KRM Gadgets' return and exchange policy will be published before launch. Nothing on this page is a live commercial term.",
-    sections: [
-      {
-        id: "eligibility",
-        title: "Eligibility",
-        body: "Return eligibility will be confirmed by KRM Gadgets.",
-        status: "placeholder",
-      },
-      {
-        id: "window",
-        title: "Return Window",
-        body: "The return window will be published before launch.",
-        status: "placeholder",
-      },
-      {
-        id: "condition",
-        title: "Condition Requirements",
-        body: "Condition requirements for returns and exchanges will be confirmed by KRM Gadgets.",
-        status: "placeholder",
-      },
-      {
-        id: "exchange",
-        title: "Exchange Process",
-        body: "The exchange process will be published before launch.",
-        status: "placeholder",
-      },
-      {
-        id: "refunds",
-        title: "Refunds",
-        body: "Refund rules will be confirmed by KRM Gadgets before launch.",
-        status: "placeholder",
-      },
-    ] satisfies PolicySection[],
-  },
-} as const;
+    intro: policyCopy.returns.intro,
+    sections: [...policyCopy.returns.sections],
+  };
+}
 
 export const aboutCopy = {
   hero: {
     eyebrow: "About KRM Gadgets",
     title: business.tagline,
     body: business.positioning,
+    detail: business.positioningDetail,
   },
   standsFor: {
     title: "What KRM Gadgets stands for",
@@ -249,7 +259,7 @@ export const aboutCopy = {
         body: "Catalogue prices are shown in Nigerian Naira. Live checkout totals will be confirmed when payment is connected.",
       },
       {
-        title: "Support before you buy",
+        title: "A place to ask",
         body: "Questions can go through the contact page. Phone, WhatsApp, and email details will be added before launch.",
       },
     ],
@@ -267,17 +277,17 @@ export const aboutCopy = {
       },
       {
         title: "Policies in one place",
-        body: "Delivery, warranty, and returns pages are ready for KRM to publish confirmed terms.",
+        body: "Delivery, warranty, and returns pages are ready for KRM Gadgets' confirmed terms.",
       },
     ],
   },
   experience: {
     title: "Customer experience",
-    body: "Browse the catalogue, open a product page, and add items to a demo cart. Payment, live inventory, and order tracking are not connected yet.",
+    body: "Browse the catalogue, open a product page, and add items to a cart. Payment, live inventory, and order tracking will be connected before launch.",
   },
   cta: {
     title: "Ready to look around?",
-    body: "Start with the catalogue, or leave a message on the contact page.",
+    body: "Start with the catalogue, or leave a note on the contact page.",
     primary: { label: "Shop Gadgets", href: "/shop" },
     secondary: { label: "Contact KRM", href: "/contact" },
   },
@@ -286,10 +296,8 @@ export const aboutCopy = {
 export const contactCopy = {
   title: "Contact KRM Gadgets",
   intro:
-    "Use this page to reach KRM Gadgets once live contact details are published. Direct phone, WhatsApp, and email are not listed yet.",
+    "Use this page to get in touch with KRM Gadgets. Phone, WhatsApp, email, and location details will appear here as soon as they are confirmed.",
   formIntro: "Send a message",
-  formNote: "Demo form — messages will be connected when KRM Gadgets goes live.",
-  socialPlaceholder: "Social accounts will be linked here.",
 } as const;
 
 export const supportCopy = {
@@ -303,7 +311,7 @@ export const supportCopy = {
   cart: {
     title: "Shopping with KRM Gadgets",
     links: [
-      { label: "Product information", href: "/about" },
+      { label: "About KRM Gadgets", href: "/about" },
       { label: "Warranty information", href: "/warranty" },
       { label: "Delivery information", href: "/delivery" },
     ],
@@ -322,99 +330,69 @@ export const faqItems: FaqItem[] = [
     id: "genuine",
     question: "Are KRM Gadgets products genuine?",
     answer:
-      "Product authenticity information will be confirmed by KRM Gadgets before launch.",
+      "Product authenticity details will be confirmed by KRM Gadgets before launch and shown with the relevant listing.",
     status: "placeholder",
   },
   {
     id: "delivery",
     question: "Do you offer delivery?",
     answer:
-      "Delivery options will be confirmed by KRM Gadgets before launch.",
+      "Delivery areas will be confirmed with KRM Gadgets before launch. This page will be updated as soon as coverage is set.",
     status: "placeholder",
   },
   {
     id: "areas",
     question: "Where does KRM Gadgets deliver?",
-    answer: "Delivery areas will be confirmed by KRM Gadgets.",
+    answer: "Delivery areas will be confirmed with KRM Gadgets before launch.",
     status: "placeholder",
   },
   {
     id: "warranty",
-    question: "Do products come with warranty?",
+    question: "Do KRM Gadgets products come with warranty?",
     answer:
-      "Warranty terms vary by product and will be confirmed by KRM Gadgets.",
+      "Warranty information will be displayed on the relevant product before launch. Final warranty terms will be confirmed by KRM Gadgets.",
     status: "placeholder",
   },
   {
     id: "payment",
     question: "What payment methods do you accept?",
     answer:
-      "Payment methods will be published when checkout is connected. This demo does not process payment.",
+      "Payment methods will be published when checkout is connected. This preview does not process payment.",
     status: "placeholder",
   },
   {
     id: "whatsapp",
     question: "Can I order through WhatsApp?",
     answer:
-      "A WhatsApp number has not been published. WhatsApp ordering details will be added before launch.",
+      "WhatsApp ordering will be available once KRM Gadgets publishes a number. Until then, use the contact page.",
     status: "placeholder",
   },
   {
     id: "inspect",
     question: "Can I inspect my gadget before payment?",
-    answer: "Inspection options will be confirmed by KRM Gadgets before launch.",
+    answer:
+      "Inspection options will be confirmed with KRM Gadgets before launch.",
     status: "placeholder",
   },
   {
     id: "timeline",
     question: "How long does delivery take?",
-    answer: "Delivery timelines will be published before launch.",
+    answer:
+      "Delivery timelines will be published once KRM Gadgets confirms its delivery process.",
     status: "placeholder",
   },
   {
     id: "returns",
     question: "Can I return or exchange a product?",
     answer:
-      "Return and exchange terms will be confirmed by KRM Gadgets before launch.",
+      "KRM Gadgets' final return and exchange policy will be added before launch.",
     status: "placeholder",
   },
   {
     id: "contact",
     question: "How can I contact KRM Gadgets?",
     answer:
-      "Use the contact page. Phone, WhatsApp, email, and social accounts will be added before launch.",
+      "Use the contact page. Phone, WhatsApp, email, and social links will appear there as soon as they are confirmed.",
     status: "placeholder",
   },
 ];
-
-export const comingSoonLabel = "Coming soon";
-export const detailsToBeAdded = "Details to be added";
-
-export function isLiveStatus(status: ContentStatus): boolean {
-  return status === "live";
-}
-
-export function getSocialNetworks(): SocialNetwork[] {
-  return Object.values(business.socials);
-}
-
-export function getPublishedSocials(): SocialNetwork[] {
-  return getSocialNetworks().filter((network) => Boolean(network.href));
-}
-
-export function getContactFields(): BusinessField[] {
-  return [
-    business.phone,
-    business.whatsapp,
-    business.email,
-    business.address,
-    business.openingHours,
-  ];
-}
-
-export function displayBusinessValue(field: BusinessField): string {
-  if (field.value && field.status === "live") {
-    return field.value;
-  }
-  return field.placeholder;
-}

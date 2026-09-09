@@ -2,13 +2,15 @@
 
 import { useId, useState, type FormEvent } from "react";
 
+import { DemoNotice } from "@/components/ui/DemoNotice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { contactCopy } from "@/data/business";
+import { demoNotices } from "@/data/notices";
 
 export function ContactForm() {
-  const [submitted, setSubmitted] = useState(false);
+  const [announced, setAnnounced] = useState(false);
   const ids = {
     name: useId(),
     email: useId(),
@@ -18,7 +20,7 @@ export function ContactForm() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitted(true);
+    setAnnounced(true);
   }
 
   return (
@@ -40,15 +42,12 @@ export function ContactForm() {
       <Button type="submit" size="lg" className="w-full sm:w-auto">
         Send Message
       </Button>
-      {submitted ? (
-        <p className="text-xs leading-relaxed text-muted-foreground" role="status">
-          {contactCopy.formNote}
+      <DemoNotice id="form" variant="inline" />
+      {announced ? (
+        <p className="sr-only" role="status">
+          {demoNotices.form}
         </p>
-      ) : (
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          Fields are for presentation only. Nothing is sent or stored.
-        </p>
-      )}
+      ) : null}
     </form>
   );
 }

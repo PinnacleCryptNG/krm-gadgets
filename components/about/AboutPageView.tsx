@@ -24,6 +24,9 @@ export function AboutPageView({ categories }: { categories: Category[] }) {
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
           {aboutCopy.hero.body}
         </p>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          {aboutCopy.hero.detail}
+        </p>
       </header>
 
       <section className="mt-12 md:mt-16" aria-labelledby="stands-for-heading">
@@ -59,10 +62,10 @@ export function AboutPageView({ categories }: { categories: Category[] }) {
 
       <section className="mt-12 md:mt-16" aria-labelledby="about-trust-heading">
         <h2 id="about-trust-heading" className="font-heading text-heading font-bold">
-          Before you shop
+          Shopping with KRM
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-          These notes mark what KRM still needs to confirm. They are not live operational claims.
+          A straightforward storefront for comparing gadgets, with delivery, warranty, and checkout details confirmed before launch.
         </p>
         <TrustSignals className="mt-8" />
       </section>

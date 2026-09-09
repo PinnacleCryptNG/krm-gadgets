@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
+import { DemoNotice } from "@/components/ui/DemoNotice";
 import { formatPrice } from "@/lib/commerce";
 import { cn } from "@/lib/utils";
 
@@ -35,9 +36,7 @@ export function CartSummary({
           {formatPrice(subtotal)}
         </p>
       </div>
-      <p className="text-xs leading-relaxed text-muted-foreground">
-        Demo checkout — no payment or order will be processed.
-      </p>
+      <DemoNotice id="cart" variant="inline" />
       <div className="flex flex-col gap-2">
         <Button asChild size="lg" className="w-full">
           <Link href="/checkout" onClick={onNavigate}>

@@ -1,10 +1,9 @@
 import type { ReactNode } from "react";
 
+import { policyCopy } from "@/data/notices";
 import type { Product } from "@/data/types";
 import { formatSpecLabel } from "@/lib/commerce";
 import { cn } from "@/lib/utils";
-
-const UNAVAILABLE = "Details will be confirmed by KRM Gadgets.";
 
 export type ProductDetailsProps = {
   product: Product;
@@ -12,7 +11,7 @@ export type ProductDetailsProps = {
 
 export function ProductDetails({ product }: ProductDetailsProps) {
   const specEntries = Object.entries(product.specifications);
-  const warranty = product.warranty?.trim() || UNAVAILABLE;
+  const warranty = product.warranty?.trim() || policyCopy.product.warranty;
 
   return (
     <section aria-labelledby="product-details-heading" className="mt-12 md:mt-16">
@@ -28,13 +27,13 @@ export function ProductDetails({ product }: ProductDetailsProps) {
           <SpecList entries={specEntries} />
         </MobilePanel>
         <MobilePanel title="What's in the Box">
-          <p>{UNAVAILABLE}</p>
+          <p>{policyCopy.product.inTheBox}</p>
         </MobilePanel>
         <MobilePanel title="Warranty">
           <p>{warranty}</p>
         </MobilePanel>
         <MobilePanel title="Delivery">
-          <p>{UNAVAILABLE}</p>
+          <p>{policyCopy.product.delivery}</p>
         </MobilePanel>
       </div>
 
@@ -48,13 +47,13 @@ export function ProductDetails({ product }: ProductDetailsProps) {
           <SpecList entries={specEntries} />
         </DetailBlock>
         <DetailBlock title="What's in the Box">
-          <p className="text-sm text-muted-foreground">{UNAVAILABLE}</p>
+          <p className="text-sm text-muted-foreground">{policyCopy.product.inTheBox}</p>
         </DetailBlock>
         <DetailBlock title="Warranty">
           <p className="text-sm text-muted-foreground">{warranty}</p>
         </DetailBlock>
         <DetailBlock title="Delivery">
-          <p className="text-sm text-muted-foreground">{UNAVAILABLE}</p>
+          <p className="text-sm text-muted-foreground">{policyCopy.product.delivery}</p>
         </DetailBlock>
       </div>
     </section>
@@ -102,7 +101,9 @@ function MobilePanel({
 
 function SpecList({ entries }: { entries: [string, string][] }) {
   if (entries.length === 0) {
-    return <p className="text-sm text-muted-foreground">{UNAVAILABLE}</p>;
+    return (
+      <p className="text-sm text-muted-foreground">{policyCopy.product.specifications}</p>
+    );
   }
 
   return (

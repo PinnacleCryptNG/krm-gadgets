@@ -22,7 +22,7 @@ export default function FaqPage() {
         </p>
         <h1 className="font-heading mt-2 text-heading font-bold">Frequently asked questions</h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Where a policy has not been published yet, the answer says so. Nothing here invents delivery, warranty, or payment terms.
+          Answers about shopping with KRM Gadgets. Final delivery, warranty, and payment details will be confirmed before launch.
         </p>
       </header>
       <div className="mt-10 max-w-3xl">

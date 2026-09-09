@@ -7,7 +7,9 @@ import { QuantitySelector } from "@/components/product/QuantitySelector";
 import { WhatsAppEnquiry } from "@/components/product/WhatsAppEnquiry";
 import { SupportCTA } from "@/components/support/SupportCTA";
 import { Badge } from "@/components/ui/badge";
+import { DemoNotice } from "@/components/ui/DemoNotice";
 import { supportCopy } from "@/data/business";
+import { demoNotices } from "@/data/notices";
 import type { Product } from "@/data/types";
 import {
   formatPrice,
@@ -68,11 +70,9 @@ export function ProductInfo({ product }: ProductInfoProps) {
         <span className={listed ? "font-medium text-success" : "font-medium text-danger"}>
           {listed ? "In stock" : "Out of stock"}
         </span>
-        <span className="text-muted-foreground"> · Demo availability</span>
+        <span className="text-muted-foreground"> · {demoNotices.listing}</span>
       </p>
-      <p className="mt-1 text-xs text-muted-foreground/80">
-        Demo listing — price and availability are for presentation only.
-      </p>
+      <DemoNotice id="pricing" variant="subtle" className="mt-1" />
 
       <p className="mt-5 text-sm leading-relaxed text-foreground/85 sm:text-base">
         {product.description}
