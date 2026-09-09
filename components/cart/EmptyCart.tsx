@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { DemoNotice } from "@/components/ui/DemoNotice";
 
 export function EmptyCart() {
   return (
@@ -13,6 +14,7 @@ export function EmptyCart() {
       <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
         Looks like you haven&apos;t added any gadgets yet.
       </p>
+      <DemoNotice id="cart" variant="subtle" className="mt-3" />
       <Button asChild size="lg" className="mt-8">
         <Link href="/shop">Continue Shopping</Link>
       </Button>

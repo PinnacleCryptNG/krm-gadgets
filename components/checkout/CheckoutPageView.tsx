@@ -8,6 +8,7 @@ import { CheckoutPolicyLinks } from "@/components/checkout/CheckoutPolicyLinks";
 import { useCart } from "@/components/cart/CartProvider";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/button";
+import { DemoNotice } from "@/components/ui/DemoNotice";
 
 export function CheckoutPageView() {
   const { isEmpty } = useCart();
@@ -30,6 +31,7 @@ export function CheckoutPageView() {
           <p className="text-sm leading-relaxed text-muted-foreground">
             Your cart is empty, so there is nothing to check out yet.
           </p>
+          <DemoNotice id="checkout" variant="inline" className="mt-4" />
           <Button asChild size="lg" className="mt-6">
             <Link href="/shop">Continue Shopping</Link>
           </Button>
