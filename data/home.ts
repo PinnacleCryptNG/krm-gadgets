@@ -7,8 +7,8 @@ export const homeCopy = {
     secondaryCta: { label: "Explore Deals", href: "/#deals" },
     mosaic: [
       {
-        src: "/products/smartphones/samsung-galaxy-s25-navy.webp",
-        alt: "Samsung Galaxy S25 in Navy, rear and front official press photo.",
+        src: "/products/smartphones/samsung-galaxy-s25-navy-back.webp",
+        alt: "Samsung Galaxy S25 in Navy, rear view with the triple camera array visible.",
         className: "object-contain object-center p-2 sm:p-3",
       },
       {
@@ -40,13 +40,11 @@ export const homeCopy = {
   },
   featured: {
     title: "Featured Gadgets",
-    description:
-      "Popular picks with official product photography. Prices are demo data, not a live stock list.",
+    description: "Popular picks worth taking a closer look at.",
   },
   deals: {
     title: "Deals Worth Checking Out.",
-    description:
-      "Sample offers for layout only. Prices and availability are demo data, not a live inventory claim.",
+    description: "Get more from your next upgrade with selected offers.",
     cta: { label: "View All Deals", href: "/deals" },
   },
   why: {

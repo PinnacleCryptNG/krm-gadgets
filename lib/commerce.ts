@@ -23,12 +23,24 @@ export function getProducts(): Product[] {
   return products;
 }
 
+export function hasAuthenticImagery(product: Product): boolean {
+  if (!product.merchandise) {
+    return false;
+  }
+
+  return product.images.every((src) => !src.includes("placeholder"));
+}
+
 export function getFeaturedProducts(): Product[] {
-  return products.filter((product) => product.featured);
+  return products.filter(
+    (product) => product.featured && hasAuthenticImagery(product),
+  );
 }
 
 export function getDealProducts(): Product[] {
-  return products.filter((product) => product.deal);
+  return products.filter(
+    (product) => product.deal && hasAuthenticImagery(product),
+  );
 }
 
 export function getProductBySlug(slug: string): Product | null {

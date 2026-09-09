@@ -14,12 +14,12 @@ const badgeVariant = {
 } as const;
 
 const imageTreatment: Record<string, string> = {
-  smartphones: "object-contain object-center p-5 sm:p-7",
-  laptops: "object-contain object-[center_40%] p-4 sm:p-6",
+  smartphones: "object-contain object-center p-6 sm:p-8",
+  laptops: "object-contain object-[center_42%] p-5 sm:p-6",
   tablets: "object-contain object-center p-5 sm:p-7",
-  audio: "object-contain object-center p-5 sm:p-6",
+  audio: "object-contain object-center p-5 sm:p-7",
   wearables: "object-contain object-center p-6 sm:p-8",
-  accessories: "object-contain object-center p-4 sm:p-6",
+  accessories: "object-cover object-center",
   gaming: "object-contain object-center p-5 sm:p-7",
 };
 
@@ -46,7 +46,7 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        "group flex min-w-0 flex-col overflow-hidden rounded-lg border shadow-card",
+        "group flex h-full min-w-0 flex-col overflow-hidden rounded-lg border shadow-card",
         dark
           ? "border-white/10 bg-white/[0.04]"
           : "border-border bg-card",
@@ -55,10 +55,7 @@ export function ProductCard({
     >
       <Link
         href={destination}
-        className={cn(
-          "relative block aspect-[4/5] overflow-hidden",
-          dark ? "bg-white/[0.06]" : "bg-surface",
-        )}
+        className="relative block aspect-square overflow-hidden bg-[#F7F8FA]"
       >
         <Image
           src={src}
@@ -77,18 +74,18 @@ export function ProductCard({
         ) : null}
       </Link>
 
-      <div className="flex flex-1 flex-col p-2.5 sm:p-4">
+      <div className="flex flex-1 flex-col px-3 pt-3 pb-3 sm:px-4 sm:pt-4 sm:pb-4">
         <p
           className={cn(
-            "text-[0.65rem] font-medium tracking-wide uppercase sm:text-xs",
-            dark ? "text-white/55" : "text-muted-foreground",
+            "text-xs font-medium tracking-[0.08em] uppercase",
+            dark ? "text-white/60" : "text-muted-foreground",
           )}
         >
           {product.brand}
         </p>
         <h3
           className={cn(
-            "font-heading mt-0.5 text-sm font-semibold text-balance sm:text-base",
+            "font-heading mt-1 text-sm leading-snug font-semibold text-balance sm:text-base",
             dark && "text-white",
           )}
         >
@@ -96,10 +93,10 @@ export function ProductCard({
             {product.name}
           </Link>
         </h3>
-        <div className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-2">
+        <div className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-3">
           <p
             className={cn(
-              "font-heading text-base font-bold sm:text-lg",
+              "font-heading text-base font-bold tabular-nums sm:text-lg",
               dark && "text-white",
             )}
           >
@@ -108,7 +105,7 @@ export function ProductCard({
           {product.compareAtPrice ? (
             <p
               className={cn(
-                "text-xs line-through sm:text-sm",
+                "text-xs tabular-nums line-through sm:text-sm",
                 dark ? "text-white/45" : "text-muted-foreground",
               )}
             >
@@ -118,14 +115,8 @@ export function ProductCard({
         </div>
         <p
           className={cn(
-            "pt-1 text-xs font-medium",
-            listed
-              ? dark
-                ? "text-cyan"
-                : "text-muted-foreground"
-              : dark
-                ? "text-white/45"
-                : "text-muted-foreground",
+            "pt-1 text-[11px] leading-snug",
+            dark ? "text-white/40" : "text-muted-foreground/80",
           )}
         >
           {listed ? "Demo listing" : "Unavailable"}

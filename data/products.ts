@@ -16,13 +16,13 @@ export const products: Product[] = [
     compareAtPrice: 1185000,
     currency: "NGN",
     images: [
-      "/products/smartphones/samsung-galaxy-s25-navy.webp",
       "/products/smartphones/samsung-galaxy-s25-navy-back.webp",
       "/products/smartphones/samsung-galaxy-s25-navy-front.webp",
+      "/products/smartphones/samsung-galaxy-s25-navy.webp",
     ],
-    thumbnail: "/products/smartphones/samsung-galaxy-s25-navy.webp",
+    thumbnail: "/products/smartphones/samsung-galaxy-s25-navy-back.webp",
     imageAlt:
-      "Samsung Galaxy S25 in Navy, official press photo showing the rear camera array and the front display.",
+      "Samsung Galaxy S25 in Navy, rear view with the triple camera array and a glimpse of the front display.",
     description:
       "Compact flagship with a bright display and a triple rear camera. Demo listing with sample pricing — not a live inventory claim.",
     specifications: {
@@ -40,6 +40,7 @@ export const products: Product[] = [
     condition: "new",
     warranty: "Demo warranty note — not an offered policy",
     featured: true,
+    merchandise: true,
     badge: "New",
     demo: true,
   },
@@ -72,6 +73,7 @@ export const products: Product[] = [
     condition: "new",
     warranty: "Demo warranty note — not an offered policy",
     featured: true,
+    merchandise: false,
     demo: true,
   },
   {
@@ -103,6 +105,7 @@ export const products: Product[] = [
     condition: "new",
     warranty: "Demo warranty note — not an offered policy",
     featured: true,
+    merchandise: true,
     demo: true,
   },
   {
@@ -137,6 +140,7 @@ export const products: Product[] = [
     condition: "new",
     warranty: "Demo warranty note — not an offered policy",
     featured: true,
+    merchandise: true,
     demo: true,
   },
   {
@@ -169,6 +173,7 @@ export const products: Product[] = [
     warranty: "Demo warranty note — not an offered policy",
     featured: true,
     deal: true,
+    merchandise: true,
     badge: "Sale",
     demo: true,
   },
@@ -200,6 +205,7 @@ export const products: Product[] = [
     condition: "new",
     warranty: "Demo warranty note — not an offered policy",
     featured: true,
+    merchandise: false,
     demo: true,
   },
   {
@@ -226,6 +232,7 @@ export const products: Product[] = [
     condition: "new",
     warranty: "Demo warranty note — not an offered policy",
     featured: true,
+    merchandise: false,
     badge: "New",
     demo: true,
   },
@@ -256,6 +263,7 @@ export const products: Product[] = [
     condition: "new",
     warranty: "Demo warranty note — not an offered policy",
     featured: true,
+    merchandise: true,
     demo: true,
   },
   {
@@ -268,12 +276,12 @@ export const products: Product[] = [
     compareAtPrice: 489000,
     currency: "NGN",
     images: [
-      "/products/smartphones/samsung-galaxy-a56-5g.webp",
       "/products/smartphones/samsung-galaxy-a56-awesome-graphite-back.webp",
+      "/products/smartphones/samsung-galaxy-a56-5g.webp",
     ],
-    thumbnail: "/products/smartphones/samsung-galaxy-a56-5g.webp",
+    thumbnail: "/products/smartphones/samsung-galaxy-a56-awesome-graphite-back.webp",
     imageAlt:
-      "Samsung Galaxy A56 5G official press photo, three-quarter view of the device on a light studio surface.",
+      "Samsung Galaxy A56 5G in Awesome Graphite, rear view of the triple camera array on a light studio backdrop.",
     description:
       "A capable everyday phone at a clearer price. Official Samsung A-series press photography. Demo pricing only.",
     specifications: {
@@ -290,6 +298,7 @@ export const products: Product[] = [
     condition: "new",
     warranty: "Demo warranty note — not an offered policy",
     deal: true,
+    merchandise: true,
     badge: "Sale",
     demo: true,
   },
@@ -318,6 +327,7 @@ export const products: Product[] = [
     condition: "new",
     warranty: "Demo warranty note — not an offered policy",
     deal: true,
+    merchandise: false,
     badge: "Sale",
     demo: true,
   },
@@ -349,6 +359,7 @@ export const products: Product[] = [
     condition: "new",
     warranty: "Demo warranty note — not an offered policy",
     deal: true,
+    merchandise: true,
     badge: "Sale",
     demo: true,
   },

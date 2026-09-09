@@ -70,7 +70,7 @@ export const productSources: ProductImageSource[] = [
     sourceUrl:
       "https://news.samsung.com/global/samsung-marks-a-step-forward-with-ai-for-everyone-by-introducing-new-galaxy-a56-5g-galaxy-a36-5g-and-galaxy-a26-5g",
     manufacturer: "Samsung",
-    notes: "Official Galaxy A56 5G press still from the March 2025 A-series announcement.",
+    notes: "Official Galaxy A56 5G press still from the March 2025 A-series announcement. Rear crop used on merchandised cards; promotional 'Awesome' strip at the bottom of the source frame was trimmed.",
   },
   {
     productId: "demo_anker_power",

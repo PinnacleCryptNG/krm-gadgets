@@ -42,6 +42,11 @@ export type Product = {
   featured?: boolean;
   deal?: boolean;
   badge?: ProductBadge;
+  /**
+   * When false, the product is held out of homepage merchandising
+   * until authentic product photography is available.
+   */
+  merchandise: boolean;
   /** Demo catalog only — not a live stock claim. */
   demo: true;
 };
