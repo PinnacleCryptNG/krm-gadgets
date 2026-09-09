@@ -1,0 +1,220 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/**
+ * KRM Gadgets design tokens
+ * Change values here to update the storefront globally.
+ */
+:root {
+  --krm-navy: #0b1220;
+  --krm-blue: #087bff;
+  --krm-cyan: #00d4ff;
+  --krm-white: #ffffff;
+  --krm-gray: #f1f5f9;
+  --krm-slate: #64748b;
+  --krm-success: #16a34a;
+  --krm-danger: #dc2626;
+
+  --background: var(--krm-white);
+  --foreground: var(--krm-navy);
+  --card: var(--krm-white);
+  --card-foreground: var(--krm-navy);
+  --popover: var(--krm-white);
+  --popover-foreground: var(--krm-navy);
+  --primary: var(--krm-blue);
+  --primary-foreground: var(--krm-white);
+  --secondary: var(--krm-gray);
+  --secondary-foreground: var(--krm-navy);
+  --muted: var(--krm-gray);
+  --muted-foreground: var(--krm-slate);
+  --accent: color-mix(in srgb, var(--krm-blue) 8%, var(--krm-white));
+  --accent-foreground: var(--krm-navy);
+  --destructive: var(--krm-danger);
+  --border: color-mix(in srgb, var(--krm-navy) 10%, var(--krm-white));
+  --input: color-mix(in srgb, var(--krm-navy) 14%, var(--krm-white));
+  --ring: var(--krm-blue);
+  --success: var(--krm-success);
+  --success-foreground: var(--krm-white);
+  --surface: var(--krm-gray);
+  --navy: var(--krm-navy);
+  --cyan: var(--krm-cyan);
+
+  --radius: 0.5rem;
+
+  --krm-shadow-xs: 0 1px 0 rgb(11 18 32 / 0.06);
+  --krm-shadow-sm: 0 1px 2px rgb(11 18 32 / 0.05);
+  --krm-shadow-card: 0 1px 2px rgb(11 18 32 / 0.05),
+    0 1px 3px rgb(11 18 32 / 0.04);
+  --krm-shadow-overlay: 0 16px 40px rgb(11 18 32 / 0.18);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --container-max: 72rem;
+  --container-px: 1rem;
+  --header-height: 4rem;
+  --touch-target: 2.75rem;
+
+  --krm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --krm-duration-fast: 150ms;
+  --krm-duration: 200ms;
+  --krm-duration-slow: 320ms;
+
+  --krm-text-display: clamp(1.75rem, 1.15rem + 2.4vw, 3rem);
+  --krm-text-heading: clamp(1.25rem, 1.05rem + 1vw, 1.75rem);
+  --krm-text-subhead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+
+  --chart-1: var(--krm-blue);
+  --chart-2: var(--krm-cyan);
+  --chart-3: var(--krm-navy);
+  --chart-4: var(--krm-slate);
+  --chart-5: var(--krm-success);
+  --sidebar: var(--krm-white);
+  --sidebar-foreground: var(--krm-navy);
+  --sidebar-primary: var(--krm-blue);
+  --sidebar-primary-foreground: var(--krm-white);
+  --sidebar-accent: var(--krm-gray);
+  --sidebar-accent-foreground: var(--krm-navy);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--krm-blue);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --container-px: 1.5rem;
+    --header-height: 4.25rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --container-px: 2rem;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-navy: var(--navy);
+  --color-blue: var(--krm-blue);
+  --color-cyan: var(--cyan);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-danger: var(--krm-danger);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.5);
+  --radius-xl: calc(var(--radius) * 2);
+  --radius-2xl: calc(var(--radius) * 2.5);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 3.5);
+  --shadow-xs: var(--krm-shadow-xs);
+  --shadow-sm: var(--krm-shadow-sm);
+  --shadow-card: var(--krm-shadow-card);
+  --shadow-overlay: var(--krm-shadow-overlay);
+  --ease-krm: var(--krm-ease);
+  --default-transition-duration: var(--krm-duration);
+  --text-display: var(--krm-text-display);
+  --text-heading: var(--krm-text-heading);
+  --text-subhead: var(--krm-text-subhead);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: var(--space-4);
+    top: calc(var(--space-4) * -10);
+    z-index: 100;
+    border-radius: var(--radius-md);
+    background: var(--krm-navy);
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--krm-white);
+  }
+
+  .skip-link:focus {
+    top: var(--space-4);
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-weight: 400;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--foreground);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  [role="button"]:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--krm-blue);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--krm-blue) 18%, white);
+    color: var(--krm-navy);
+  }
+}

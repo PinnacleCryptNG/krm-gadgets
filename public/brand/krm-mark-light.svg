@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-labelledby="title">
+  <title id="title">KRM Gadgets mark</title>
+  <!-- Device silhouette -->
+  <rect x="10" y="4" width="28" height="40" rx="6.5" fill="#FFFFFF"/>
+  <rect x="13.5" y="12" width="21" height="27" rx="2.2" fill="#F1F5F9"/>
+  <rect x="20" y="6.7" width="8" height="1.7" rx="0.85" fill="#94A3B8"/>
+  <rect x="20" y="40.9" width="8" height="1.35" rx="0.67" fill="#64748B"/>
+  <!-- KRM monogram -->
+  <path d="M18.18 32.70V16.20H21.29V22.75H21.71L27.06 16.20H31.05L24.16 24.33L31.28 32.70H27.18L21.71 26.01H21.29V32.70Z" fill="#087BFF"/>
+
+  <!-- Camera / connectivity node -->
+  <circle cx="32.35" cy="7.55" r="2.35" fill="none" stroke="#00D4FF" stroke-width="0.9"/>
+  <circle cx="32.35" cy="7.55" r="1.2" fill="#00D4FF"/>
+
+</svg>
