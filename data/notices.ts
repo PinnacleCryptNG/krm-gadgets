@@ -56,7 +56,7 @@ export const policyCopy = {
       {
         id: "period",
         title: "Warranty Period",
-        body: "The length of cover will be confirmed by KRM Gadgets for each product. No standard period is published on this demo.",
+        body: "The length of cover will be confirmed by KRM Gadgets for each product.",
       },
       {
         id: "claims",
@@ -67,7 +67,7 @@ export const policyCopy = {
   },
   returns: {
     intro:
-      "KRM Gadgets' final return and exchange policy will be added before launch. This page is ready for that wording.",
+      "KRM Gadgets' final return and exchange policy will be added before launch.",
     sections: [
       {
         id: "eligibility",
