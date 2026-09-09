@@ -28,12 +28,6 @@ export const homeCopy = {
       },
     ],
   },
-  trust: [
-    { icon: "shieldCheck" as const, title: "Genuine Products" },
-    { icon: "tag" as const, title: "Competitive Prices" },
-    { icon: "truck" as const, title: "Fast Delivery" },
-    { icon: "headset" as const, title: "Customer Support" },
-  ],
   categories: {
     title: "Shop by Category",
     description: "Find the tech you need, all in one place.",
@@ -52,23 +46,23 @@ export const homeCopy = {
     items: [
       {
         icon: "badgeCheck" as const,
-        title: "Authentic Gadgets",
-        body: "Shop with confidence.",
+        title: "Clear product pages",
+        body: "See the device, the price in Naira, and the details before you add it to a cart.",
       },
       {
         icon: "scale" as const,
-        title: "Fair Pricing",
-        body: "Quality technology at competitive prices.",
+        title: "Straightforward pricing",
+        body: "Catalogue prices are shown up front. Live checkout totals will be confirmed when payment is connected.",
       },
       {
         icon: "timer" as const,
-        title: "Fast Delivery",
-        body: "Get your order delivered with less waiting.",
+        title: "Delivery, when published",
+        body: "Delivery coverage and timelines will be confirmed by KRM Gadgets.",
       },
       {
         icon: "messages" as const,
-        title: "Real Support",
-        body: "Help before and after your purchase.",
+        title: "A way to get in touch",
+        body: "Use the contact page. Phone, WhatsApp, and email details will be added before launch.",
       },
     ],
   },

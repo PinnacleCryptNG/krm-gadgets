@@ -2,10 +2,12 @@ import Link from "next/link";
 
 import { Logo } from "@/components/branding/Logo";
 import { Container } from "@/components/layout/Container";
-import { homeCopy } from "@/data/home";
-import { footerNav, site } from "@/data/site";
+import { business, getPublishedSocials } from "@/data/business";
+import { footerNav } from "@/data/site";
 
 export function Footer() {
+  const socials = getPublishedSocials();
+
   return (
     <footer className="mt-auto bg-navy text-white">
       <Container className="py-10 sm:py-14">
@@ -13,7 +15,7 @@ export function Footer() {
           <div className="min-[480px]:col-span-2 lg:col-span-1">
             <Logo variant="light" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
-              {site.tagline} {site.footerBlurb}
+              {business.tagline} {business.footerBlurb}
             </p>
           </div>
 
@@ -24,11 +26,25 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-white/65 sm:flex-row sm:items-start sm:justify-between">
           <div className="space-y-1">
-            <p>{site.location.placeholder}</p>
-            <p>{site.support.placeholder}</p>
-            <p>{homeCopy.social.placeholderNote}</p>
+            <p>{business.address.placeholder}</p>
+            <p>{business.email.placeholder}</p>
+            {socials.length > 0 ? (
+              <ul className="flex flex-wrap gap-x-4 gap-y-1 pt-2">
+                {socials.map((network) => (
+                  <li key={network.id}>
+                    <a href={network.href ?? undefined} className="hover:text-white">
+                      {network.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>Social accounts will be linked here.</p>
+            )}
           </div>
-          <p>© {new Date().getFullYear()} {site.name}</p>
+          <p>
+            © {new Date().getFullYear()} {business.name}
+          </p>
         </div>
       </Container>
     </footer>

@@ -90,10 +90,45 @@ export type NavItem = {
 };
 
 export type SocialNetwork = {
-  id: "instagram" | "tiktok" | "facebook" | "x";
+  id: SocialNetworkId;
   label: string;
   /** Null until a real account is supplied. */
   href: string | null;
+  status: ContentStatus;
+};
+
+export type ContentStatus = "live" | "placeholder";
+
+export type SocialNetworkId = "instagram" | "tiktok" | "facebook" | "x";
+
+export type BusinessField = {
+  label: string;
+  value: string | null;
+  href: string | null;
+  status: ContentStatus;
+  placeholder: string;
+};
+
+export type PolicySection = {
+  id: string;
+  title: string;
+  body: string;
+  status: ContentStatus;
+};
+
+export type TrustSignal = {
+  id: string;
+  title: string;
+  body: string;
+  icon: "shield" | "warranty" | "lock" | "truck";
+  status: ContentStatus;
+};
+
+export type FaqItem = {
+  id: string;
+  question: string;
+  answer: string;
+  status: ContentStatus;
 };
 
 export type DemoTestimonial = {

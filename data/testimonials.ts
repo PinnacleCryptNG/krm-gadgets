@@ -1,8 +1,9 @@
 import type { DemoTestimonial } from "@/data/types";
 
 /**
- * Placeholder quotes for homepage layout.
- * These are not reviews from KRM Gadgets customers.
+ * Unused homepage layout quotes. Not rendered on the storefront.
+ * These are not reviews from KRM Gadgets customers and must not be
+ * presented as social proof.
  */
 export const testimonials: DemoTestimonial[] = [
   {

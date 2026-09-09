@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { CheckoutForm } from "@/components/checkout/CheckoutForm";
 import { CheckoutSummary } from "@/components/checkout/CheckoutSummary";
+import { CheckoutPolicyLinks } from "@/components/checkout/CheckoutPolicyLinks";
 import { useCart } from "@/components/cart/CartProvider";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/button";
@@ -35,7 +36,10 @@ export function CheckoutPageView() {
         </div>
       ) : (
         <div className="mt-8 grid min-w-0 gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start xl:gap-14">
-          <CheckoutForm />
+          <div className="min-w-0">
+            <CheckoutForm />
+            <CheckoutPolicyLinks />
+          </div>
           <CheckoutSummary />
         </div>
       )}

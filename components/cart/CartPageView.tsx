@@ -2,6 +2,7 @@
 
 import { CartItem } from "@/components/cart/CartItem";
 import { CartSummary } from "@/components/cart/CartSummary";
+import { CartReassurance } from "@/components/cart/CartReassurance";
 import { EmptyCart } from "@/components/cart/EmptyCart";
 import { useCart } from "@/components/cart/CartProvider";
 import { Container } from "@/components/layout/Container";
@@ -59,6 +60,7 @@ export function CartPageView() {
             subtotal={subtotal}
             itemCount={itemCount}
           />
+          <CartReassurance />
         </aside>
       </div>
     </Container>

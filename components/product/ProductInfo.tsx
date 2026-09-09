@@ -5,7 +5,9 @@ import { useId, useState } from "react";
 import { AddToCartButton } from "@/components/commerce/AddToCartButton";
 import { QuantitySelector } from "@/components/product/QuantitySelector";
 import { WhatsAppEnquiry } from "@/components/product/WhatsAppEnquiry";
+import { SupportCTA } from "@/components/support/SupportCTA";
 import { Badge } from "@/components/ui/badge";
+import { supportCopy } from "@/data/business";
 import type { Product } from "@/data/types";
 import {
   formatPrice,
@@ -98,6 +100,10 @@ export function ProductInfo({ product }: ProductInfoProps) {
           openDrawerOnAdd
         />
         <WhatsAppEnquiry product={product} />
+        <SupportCTA
+          title={supportCopy.product.title}
+          body={supportCopy.product.body}
+        />
       </div>
     </div>
   );

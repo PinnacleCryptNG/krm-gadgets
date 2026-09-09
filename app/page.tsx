@@ -3,10 +3,10 @@ import { CategorySection } from "@/components/home/CategorySection";
 import { DealsSection } from "@/components/home/DealsSection";
 import { Hero } from "@/components/home/Hero";
 import { SocialCTA } from "@/components/home/SocialCTA";
-import { Testimonials } from "@/components/home/Testimonials";
 import { TrustStrip } from "@/components/home/TrustStrip";
 import { WhyKRM } from "@/components/home/WhyKRM";
-import { testimonials } from "@/data/testimonials";
+import { SupportCTA } from "@/components/support/SupportCTA";
+import { Container } from "@/components/layout/Container";
 import {
   getCategories,
   getDealProducts,
@@ -26,7 +26,9 @@ export default function Page() {
       <FeaturedProducts products={featured} />
       <DealsSection products={deals} />
       <WhyKRM />
-      <Testimonials items={testimonials} />
+      <Container className="py-12 md:py-16">
+        <SupportCTA />
+      </Container>
       <SocialCTA />
     </>
   );
