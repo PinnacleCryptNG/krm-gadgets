@@ -16,13 +16,14 @@ export const products: Product[] = [
     compareAtPrice: 1185000,
     currency: "NGN",
     images: [
+      "/products/smartphones/samsung-galaxy-s25-navy-rear.webp",
       "/products/smartphones/samsung-galaxy-s25-navy-back.webp",
       "/products/smartphones/samsung-galaxy-s25-navy-front.webp",
       "/products/smartphones/samsung-galaxy-s25-navy.webp",
     ],
-    thumbnail: "/products/smartphones/samsung-galaxy-s25-navy-back.webp",
+    thumbnail: "/products/smartphones/samsung-galaxy-s25-navy-rear.webp",
     imageAlt:
-      "Samsung Galaxy S25 in Navy, rear view with the triple camera array and a glimpse of the front display.",
+      "Samsung Galaxy S25 in Navy, rear view of the triple camera array with a sliver of the front display.",
     description:
       "Compact flagship with a bright display and a triple rear camera. Demo listing with sample pricing — not a live inventory claim.",
     specifications: {
@@ -153,10 +154,11 @@ export const products: Product[] = [
     compareAtPrice: 445000,
     currency: "NGN",
     images: [
+      "/products/audio/sony-wh-1000xm5-black-card.webp",
       "/products/audio/sony-wh-1000xm5-black.webp",
       "/products/audio/sony-wh-1000xm5-color-lineup.webp",
     ],
-    thumbnail: "/products/audio/sony-wh-1000xm5-black.webp",
+    thumbnail: "/products/audio/sony-wh-1000xm5-black-card.webp",
     imageAlt:
       "Sony WH-1000XM5 wireless headphones in black, official studio packshot with the Sony mark on the hinge.",
     description:
@@ -341,10 +343,11 @@ export const products: Product[] = [
     compareAtPrice: 135000,
     currency: "NGN",
     images: [
+      "/products/gaming/sony-dualsense-white-card.webp",
       "/products/gaming/sony-dualsense-white.webp",
       "/products/gaming/sony-dualsense-white-studio.webp",
     ],
-    thumbnail: "/products/gaming/sony-dualsense-white.webp",
+    thumbnail: "/products/gaming/sony-dualsense-white-card.webp",
     imageAlt:
       "Sony DualSense wireless controller in White, official PlayStation studio packshot, front view.",
     description:

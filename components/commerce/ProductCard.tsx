@@ -14,13 +14,13 @@ const badgeVariant = {
 } as const;
 
 const imageTreatment: Record<string, string> = {
-  smartphones: "object-contain object-center p-6 sm:p-8",
-  laptops: "object-contain object-[center_42%] p-5 sm:p-6",
-  tablets: "object-contain object-center p-5 sm:p-7",
-  audio: "object-contain object-center p-5 sm:p-7",
+  smartphones: "object-contain object-center p-5 sm:p-6",
+  laptops: "object-contain object-[center_42%] p-4 sm:p-5",
+  tablets: "object-contain object-center p-5 sm:p-6",
+  audio: "object-contain object-center p-3 sm:p-4",
   wearables: "object-contain object-center p-6 sm:p-8",
   accessories: "object-cover object-center",
-  gaming: "object-contain object-center p-5 sm:p-7",
+  gaming: "object-contain object-center p-4 sm:p-5",
 };
 
 export type ProductCardProps = {
@@ -55,7 +55,7 @@ export function ProductCard({
     >
       <Link
         href={destination}
-        className="relative block aspect-square overflow-hidden bg-[#F7F8FA]"
+        className="relative block aspect-square overflow-hidden bg-white"
       >
         <Image
           src={src}

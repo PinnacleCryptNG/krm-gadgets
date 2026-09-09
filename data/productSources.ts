@@ -10,7 +10,7 @@ export const productSources: ProductImageSource[] = [
     source: "Samsung Newsroom Global Media Library",
     sourceUrl: "https://news.samsung.com/medialibrary/global/photo/59213",
     manufacturer: "Samsung",
-    notes: "Galaxy S25 Navy official press still (front and rear). Additional crops from Samsung UK Scene7 gallery SM-S931 (S25, not S25+).",
+    notes: "Galaxy S25 Navy official press still (front and rear). Additional crops from Samsung UK Scene7 gallery SM-S931 (S25, not S25+). Homepage cards use a rear-focused crop of the Navy press still.",
   },
   {
     productId: "demo_pixel_9",
