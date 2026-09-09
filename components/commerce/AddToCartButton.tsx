@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useCart } from "@/components/cart/CartProvider";
 
 export type AddToCartButtonProps = {
   productId: string;
@@ -12,6 +13,7 @@ export type AddToCartButtonProps = {
   disabled?: boolean;
   size?: "sm" | "default" | "lg";
   className?: string;
+  openDrawerOnAdd?: boolean;
 };
 
 export function AddToCartButton({
@@ -21,9 +23,19 @@ export function AddToCartButton({
   disabled = false,
   size = "sm",
   className,
+  openDrawerOnAdd = false,
 }: AddToCartButtonProps) {
-  const [status, setStatus] = useState<"idle" | "demo">("idle");
-  const noteId = `demo-cart-note-${productId}`;
+  const { addItem, openCart } = useCart();
+  const [status, setStatus] = useState<"idle" | "added">("idle");
+  const noteId = `cart-note-${productId}`;
+
+  function handleAdd() {
+    addItem(productId, quantity);
+    setStatus("added");
+    if (openDrawerOnAdd) {
+      openCart();
+    }
+  }
 
   return (
     <div className={cn("flex flex-col gap-1", className)}>
@@ -32,18 +44,17 @@ export function AddToCartButton({
         size={size}
         className="h-11 w-full"
         disabled={disabled}
-        onClick={() => setStatus("demo")}
+        onClick={handleAdd}
         aria-label={
           disabled ? `${productName} is unavailable` : `Add ${productName} to cart`
         }
-        aria-describedby={status === "demo" ? noteId : undefined}
+        aria-describedby={status === "added" ? noteId : undefined}
       >
         {disabled ? "Unavailable" : "Add to Cart"}
       </Button>
-      {status === "demo" ? (
+      {status === "added" ? (
         <p id={noteId} className="text-xs text-muted-foreground" role="status">
-          Demo only — not a live cart
-          {quantity > 1 ? ` (${quantity} × ${productName}).` : "."}
+          Added to cart
         </p>
       ) : null}
     </div>

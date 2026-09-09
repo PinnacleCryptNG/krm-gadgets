@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import { ProductBreadcrumb } from "@/components/product/ProductBreadcrumb";
 import { ProductDetails } from "@/components/product/ProductDetails";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductInfo } from "@/components/product/ProductInfo";
-import { ProductNotFound } from "@/components/product/ProductNotFound";
 import { RelatedProducts } from "@/components/product/RelatedProducts";
 import { Container } from "@/components/layout/Container";
 import { site } from "@/data/site";
@@ -30,13 +30,7 @@ export async function generateMetadata({
   const product = getCatalogProductBySlug(slug);
 
   if (!product) {
-    return {
-      title: {
-        absolute: `Product not found | ${site.name}`,
-      },
-      description: "The gadget you're looking for isn't available.",
-      robots: { index: false, follow: false },
-    };
+    notFound();
   }
 
   const title = `${product.name} | ${site.name}`;
@@ -65,7 +59,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const product = getCatalogProductBySlug(slug);
 
   if (!product) {
-    return <ProductNotFound />;
+    notFound();
   }
 
   const category = getCategoryBySlug(product.category);

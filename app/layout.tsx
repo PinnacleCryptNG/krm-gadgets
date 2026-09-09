@@ -4,6 +4,8 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { CartDrawer } from "@/components/cart/CartDrawer";
+import { CartProvider } from "@/components/cart/CartProvider";
 import { site } from "@/data/site";
 
 import "./globals.css";
@@ -48,15 +50,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
       <body className="flex min-h-full min-w-0 flex-col overflow-x-clip bg-background font-sans text-foreground">
-        <a href="#main-content" className="skip-link">
-          Skip to content
-        </a>
-        <AnnouncementBar />
-        <Header />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <CartProvider>
+          <a href="#main-content" className="skip-link">
+            Skip to content
+          </a>
+          <AnnouncementBar />
+          <Header />
+          <CartDrawer />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </CartProvider>
       </body>
     </html>
   );

@@ -4,7 +4,7 @@ Static demo storefront for a Nigerian gadget retailer.
 
 **KRM Gadgets** — Smart Tech. Better Choices.
 
-This repository contains the brand system, homepage, Shop catalogue, and product detail pages. Checkout and production integrations are not in this stage. The catalogue only shows products with verified official manufacturer photography.
+This repository contains the brand system, homepage, Shop catalogue, product detail pages, and a client-side cart with a demo checkout preview. Payment is not connected. The catalogue only shows products with verified official manufacturer photography.
 
 ## Stack
 
@@ -28,6 +28,8 @@ The app serves at [http://localhost:43125](http://localhost:43125).
 | `/` | Homepage |
 | `/shop` | Product catalogue |
 | `/product/[slug]` | Product detail |
+| `/cart` | Shopping cart |
+| `/checkout` | Demo checkout preview |
 
 Example product pages:
 
@@ -62,9 +64,9 @@ Colors, type, spacing, radius, shadows, motion, and container widths are defined
 
 ```
 app/            routes and global styles
-components/     reusable UI (layout, branding, commerce, product, shop, shadcn primitives)
+components/     reusable UI (layout, branding, commerce, cart, checkout, product, shop)
 data/           static catalog, product sources, and site copy
-lib/            tokens, utils, commerce boundary
+lib/            tokens, utils, commerce boundary, cart helpers
 public/brand/   logo system
 public/products/ local product photography by category
 ```
@@ -73,8 +75,8 @@ public/products/ local product photography by category
 
 `data/productSources.ts` documents the official manufacturer origin of every product image. Those URLs are not shown on the storefront.
 
-`lib/commerce.ts` reads local data today. Payments, auth, orders, email, and messaging are intentionally unimplemented so those can be added later without rebuilding the frontend.
+`lib/commerce.ts` reads local data today. `lib/cart.ts` holds cart calculations. Cart contents persist in `localStorage` on the client. Payments, auth, orders, email, and live messaging are intentionally unimplemented.
 
 ## Constraints
 
-This is a static demo. Do not connect a database, Supabase, Firebase, Paystack, Flutterwave, WhatsApp sending, email, authentication, or analytics in this stage. Catalogue search and filters run in the browser against `data/products.ts`. Add to Cart and WhatsApp remain demo-only.
+This is a static demo. Do not connect a database, Supabase, Firebase, Paystack, Flutterwave, WhatsApp sending, email, authentication, or analytics in this stage. Catalogue search and filters run in the browser against `data/products.ts`. Checkout fields do not submit. WhatsApp remains demo-only.

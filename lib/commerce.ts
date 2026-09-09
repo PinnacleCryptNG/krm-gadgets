@@ -5,9 +5,10 @@ import type { Category, Product } from "@/data/types";
 /**
  * Static commerce boundary for the KRM Gadgets storefront.
  *
- * Catalog currently reads local data files. Cart, checkout, payments,
- * orders, auth, email, and messaging are intentionally unimplemented so
- * those integrations can be introduced later without rebuilding the UI.
+ * Catalog currently reads local data files. Cart state is client-side and
+ * demo-only. Payments, orders, auth, email, and live messaging are
+ * intentionally unimplemented so those integrations can be introduced later
+ * without rebuilding the UI.
  */
 export const commerceConfig = {
   currency: "NGN",
@@ -49,6 +50,18 @@ export function getDealProducts(): Product[] {
 
 export function getProductBySlug(slug: string): Product | null {
   return products.find((product) => product.slug === slug) ?? null;
+}
+
+export function getProductById(id: string): Product | null {
+  return products.find((product) => product.id === id) ?? null;
+}
+
+export function getCatalogProductById(id: string): Product | null {
+  const product = getProductById(id);
+  if (!product || !hasAuthenticImagery(product)) {
+    return null;
+  }
+  return product;
 }
 
 export function getCatalogProductBySlug(slug: string): Product | null {

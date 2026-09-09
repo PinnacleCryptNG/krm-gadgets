@@ -84,6 +84,7 @@ export function ProductInfo({ product }: ProductInfoProps) {
           id={quantityId}
           value={quantity}
           onChange={setQuantity}
+          itemName={product.name}
         />
       </div>
 
@@ -94,6 +95,7 @@ export function ProductInfo({ product }: ProductInfoProps) {
           quantity={quantity}
           disabled={!listed}
           size="lg"
+          openDrawerOnAdd
         />
         <WhatsAppEnquiry product={product} />
       </div>
