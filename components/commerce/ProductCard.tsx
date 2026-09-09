@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AddToCartButton } from "@/components/commerce/AddToCartButton";
 import { Badge } from "@/components/ui/badge";
 import type { Product } from "@/data/types";
-import { formatPrice } from "@/lib/commerce";
+import { formatPrice, isProductListed } from "@/lib/commerce";
 import { cn } from "@/lib/utils";
 
 const badgeVariant = {
@@ -12,6 +12,16 @@ const badgeVariant = {
   Sale: "sale",
   Limited: "navy",
 } as const;
+
+const imageTreatment: Record<string, string> = {
+  smartphones: "object-contain object-center p-5 sm:p-7",
+  laptops: "object-contain object-[center_40%] p-4 sm:p-6",
+  tablets: "object-contain object-center p-5 sm:p-7",
+  audio: "object-contain object-center p-5 sm:p-6",
+  wearables: "object-contain object-center p-6 sm:p-8",
+  accessories: "object-contain object-center p-4 sm:p-6",
+  gaming: "object-contain object-center p-5 sm:p-7",
+};
 
 export type ProductCardProps = {
   product: Product;
@@ -29,6 +39,9 @@ export function ProductCard({
   const destination = href ?? `/#featured`;
   const badge = product.badge ? badgeVariant[product.badge] : undefined;
   const dark = tone === "dark";
+  const listed = isProductListed(product);
+  const src = product.images[0] ?? product.thumbnail;
+  const fit = imageTreatment[product.category] ?? imageTreatment.accessories;
 
   return (
     <article
@@ -43,20 +56,22 @@ export function ProductCard({
       <Link
         href={destination}
         className={cn(
-          "relative block aspect-square overflow-hidden",
-          dark ? "bg-white/5" : "bg-surface",
+          "relative block aspect-[4/5] overflow-hidden",
+          dark ? "bg-white/[0.06]" : "bg-surface",
         )}
       >
         <Image
-          src={product.image}
+          src={src}
           alt={product.imageAlt}
           fill
           sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw"
-          className="object-cover transition-transform duration-200 group-hover:scale-[1.02]"
-          unoptimized={product.image.endsWith(".svg")}
+          className={cn(
+            fit,
+            "transition-transform duration-200 group-hover:scale-[1.02]",
+          )}
         />
         {product.badge ? (
-          <Badge variant={badge} className="absolute top-2 left-2 sm:top-3 sm:left-3">
+          <Badge variant={badge} className="absolute top-2 left-2 z-10 sm:top-3 sm:left-3">
             {product.badge}
           </Badge>
         ) : null}
@@ -104,19 +119,21 @@ export function ProductCard({
         <p
           className={cn(
             "pt-1 text-xs font-medium",
-            product.inStock
-              ? "text-success"
+            listed
+              ? dark
+                ? "text-cyan"
+                : "text-muted-foreground"
               : dark
                 ? "text-white/45"
                 : "text-muted-foreground",
           )}
         >
-          {product.inStock ? "In stock" : "Unavailable"}
+          {listed ? "Demo listing" : "Unavailable"}
         </p>
         <AddToCartButton
           productId={product.id}
           productName={product.name}
-          disabled={!product.inStock}
+          disabled={!listed}
           className="mt-3"
         />
       </div>

@@ -4,7 +4,7 @@ Static demo storefront for a Nigerian gadget retailer.
 
 **KRM Gadgets** — Smart Tech. Better Choices.
 
-This repository currently contains the brand and design-system foundation only. Catalog pages, checkout, and production integrations are not in this stage.
+This repository currently contains the brand system and a static homepage demo. Catalog pages, checkout, and production integrations are not in this stage. Product photography uses local manufacturer assets where sourced; remaining items use labelled placeholders.
 
 ## Stack
 
@@ -51,10 +51,13 @@ Colors, type, spacing, radius, shadows, motion, and container widths are defined
 ```
 app/            routes and global styles
 components/     reusable UI (layout, branding, commerce, shadcn primitives)
-data/           static catalog and site copy
+data/           static catalog, product sources, and site copy
 lib/            tokens, utils, commerce boundary
 public/brand/   logo system
+public/products/ local product photography by category
 ```
+
+`data/productSources.ts` documents where each catalogue image was sourced. Those URLs are not shown on the storefront.
 
 `lib/commerce.ts` reads local data today. Payments, auth, orders, email, and messaging are intentionally unimplemented so those can be added later without rebuilding the frontend.
 

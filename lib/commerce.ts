@@ -47,6 +47,14 @@ export function getProductsByCategory(slug: string): Product[] {
   return products.filter((product) => product.category === slug);
 }
 
+export function getProductThumbnail(product: Product): string {
+  return product.thumbnail || product.images[0];
+}
+
+export function isProductListed(product: Product): boolean {
+  return product.stock > 0;
+}
+
 export function formatPrice(
   amount: number,
   currency: Product["currency"] = commerceConfig.currency,

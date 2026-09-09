@@ -5,10 +5,28 @@ export const homeCopy = {
     body: "Discover smartphones, laptops, audio, wearables and accessories built for the way you live.",
     primaryCta: { label: "Shop Gadgets", href: "/#categories" },
     secondaryCta: { label: "Explore Deals", href: "/#deals" },
-    image: {
-      src: "/catalog/hero-gadgets.svg",
-      alt: "A curated arrangement of a smartphone, laptop, wireless earbuds, and a smartwatch on a light studio surface.",
-    },
+    mosaic: [
+      {
+        src: "/products/smartphones/samsung-galaxy-s25-navy.webp",
+        alt: "Samsung Galaxy S25 in Navy, rear and front official press photo.",
+        className: "object-contain object-center p-2 sm:p-3",
+      },
+      {
+        src: "/products/laptops/macbook-air-13-m3-silver-open.webp",
+        alt: "13-inch MacBook Air with M3 in Silver, open.",
+        className: "object-contain object-center p-2 sm:p-3",
+      },
+      {
+        src: "/products/gaming/sony-dualsense-white.webp",
+        alt: "Sony DualSense wireless controller in White.",
+        className: "object-contain object-center p-3 sm:p-4",
+      },
+      {
+        src: "/products/tablets/ipad-air-11-m2-blue.webp",
+        alt: "iPad Air 11-inch with M2 in Blue.",
+        className: "object-contain object-center p-2 sm:p-3",
+      },
+    ],
   },
   trust: [
     { icon: "shieldCheck" as const, title: "Genuine Products" },
@@ -22,11 +40,13 @@ export const homeCopy = {
   },
   featured: {
     title: "Featured Gadgets",
-    description: "Popular picks worth taking a closer look at.",
+    description:
+      "Popular picks with official product photography. Prices are demo data, not a live stock list.",
   },
   deals: {
     title: "Deals Worth Checking Out.",
-    description: "Get more from your next upgrade with selected offers.",
+    description:
+      "Sample offers for layout only. Prices and availability are demo data, not a live inventory claim.",
     cta: { label: "View All Deals", href: "/deals" },
   },
   why: {

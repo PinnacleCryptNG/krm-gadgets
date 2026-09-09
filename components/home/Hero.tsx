@@ -40,16 +40,22 @@ export function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
-          <div className="relative aspect-[6/5] overflow-hidden rounded-xl bg-surface lg:aspect-[5/4]">
-            <Image
-              src={hero.image.src}
-              alt={hero.image.alt}
-              fill
-              priority
-              sizes="(max-width: 1023px) 100vw, 50vw"
-              className="object-contain object-center p-2 sm:p-4"
-              unoptimized
-            />
+          <div className="grid aspect-[6/5] grid-cols-2 grid-rows-2 gap-2 overflow-hidden rounded-xl bg-surface p-2 sm:gap-3 sm:p-3 lg:aspect-[5/4]">
+            {hero.mosaic.map((tile) => (
+              <div
+                key={tile.src}
+                className="relative min-h-0 overflow-hidden rounded-lg bg-white"
+              >
+                <Image
+                  src={tile.src}
+                  alt={tile.alt}
+                  fill
+                  priority
+                  sizes="(max-width: 1023px) 45vw, 22vw"
+                  className={tile.className}
+                />
+              </div>
+            ))}
           </div>
         </div>
       </Container>

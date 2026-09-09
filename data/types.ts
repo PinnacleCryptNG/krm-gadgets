@@ -11,6 +11,14 @@ export type CategoryIcon =
   | "cable"
   | "gamepad";
 
+export type ProductCondition = "new";
+
+export type ProductVariant = {
+  id: string;
+  label: string;
+  value: string;
+};
+
 export type Product = {
   id: string;
   slug: string;
@@ -20,15 +28,30 @@ export type Product = {
   price: number;
   compareAtPrice?: number;
   currency: CurrencyCode;
-  image: string;
+  /** Preferred catalogue image first. Additional views follow. */
+  images: string[];
+  thumbnail: string;
   imageAlt: string;
-  inStock: boolean;
+  description: string;
+  specifications: Record<string, string>;
+  variants: ProductVariant[];
+  /** Demo quantity only — not a live warehouse figure. */
+  stock: number;
+  condition: ProductCondition;
+  warranty: string;
   featured?: boolean;
   deal?: boolean;
   badge?: ProductBadge;
-  shortDescription: string;
   /** Demo catalog only — not a live stock claim. */
   demo: true;
+};
+
+export type ProductImageSource = {
+  productId: string;
+  source: string;
+  sourceUrl: string;
+  manufacturer: string;
+  notes?: string;
 };
 
 export type Category = {
