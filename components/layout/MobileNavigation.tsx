@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
@@ -8,29 +9,31 @@ import { SearchBar } from "@/components/commerce/SearchBar";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
-  SheetClose,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle,
-  SheetTrigger,
 } from "@/components/ui/sheet";
 import { primaryNav, site } from "@/data/site";
 
 export function MobileNavigation() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <Sheet>
-      <SheetTrigger asChild>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          aria-label="Open menu"
-        >
-          <Menu className="size-5" aria-hidden="true" />
-        </Button>
-      </SheetTrigger>
+    <Sheet open={open} onOpenChange={setOpen}>
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        aria-label="Open menu"
+        aria-expanded={open}
+        aria-controls="mobile-navigation"
+        onClick={() => setOpen(true)}
+      >
+        <Menu className="size-5" aria-hidden="true" />
+      </Button>
       <SheetContent
+        id="mobile-navigation"
         side="left"
         showCloseButton={false}
         className="w-full max-w-[min(100%,22.5rem)] gap-0 bg-background p-0 shadow-overlay"
@@ -42,27 +45,31 @@ export function MobileNavigation() {
             Gadgets.
           </SheetDescription>
           <Logo variant="mark" href={null} />
-          <SheetClose asChild>
-            <Button type="button" variant="ghost" size="icon" aria-label="Close menu">
-              <X className="size-5" aria-hidden="true" />
-            </Button>
-          </SheetClose>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="Close menu"
+            onClick={() => setOpen(false)}
+          >
+            <X className="size-5" aria-hidden="true" />
+          </Button>
         </SheetHeader>
 
         <div className="border-b border-border px-4 py-4">
-          <SearchBar id="mobile-search" />
+          <SearchBar id="mobile-search" placeholder="Search devices…" />
         </div>
 
         <nav aria-label="Mobile" className="flex flex-col p-2">
           {primaryNav.map((item) => (
-            <SheetClose asChild key={item.label}>
-              <Link
-                href={item.href}
-                className="flex min-h-12 items-center rounded-md px-3 text-base font-medium text-foreground hover:bg-muted"
-              >
-                {item.label}
-              </Link>
-            </SheetClose>
+            <Link
+              key={item.label}
+              href={item.href}
+              className="flex min-h-12 items-center rounded-md px-3 text-base font-medium text-foreground hover:bg-muted"
+              onClick={() => setOpen(false)}
+            >
+              {item.label}
+            </Link>
           ))}
         </nav>
 
