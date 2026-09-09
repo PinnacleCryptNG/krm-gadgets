@@ -31,7 +31,10 @@ export type Product = {
   /** Preferred catalogue image first. Additional views follow. */
   images: string[];
   thumbnail: string;
+  /** Alt text for the primary / card image. */
   imageAlt: string;
+  /** Per-view alt text aligned with `images`. */
+  imageAlts: string[];
   description: string;
   specifications: Record<string, string>;
   variants: ProductVariant[];
@@ -51,11 +54,23 @@ export type Product = {
   demo: true;
 };
 
+export type ProductImageSourceType = "official-manufacturer" | "placeholder";
+
+export type ProductImageSourceAsset = {
+  path: string;
+  sourceUrl: string;
+  description: string;
+  sourceType: ProductImageSourceType;
+};
+
 export type ProductImageSource = {
   productId: string;
-  source: string;
-  sourceUrl: string;
   manufacturer: string;
+  sourceType: ProductImageSourceType;
+  sourceUrl: string;
+  assetDescription?: string;
+  source?: string;
+  images?: ProductImageSourceAsset[];
   notes?: string;
 };
 

@@ -51,6 +51,62 @@ export function getProductBySlug(slug: string): Product | null {
   return products.find((product) => product.slug === slug) ?? null;
 }
 
+export function getCatalogProductBySlug(slug: string): Product | null {
+  const product = getProductBySlug(slug);
+  if (!product || !hasAuthenticImagery(product)) {
+    return null;
+  }
+  return product;
+}
+
+export function getProductHref(product: Pick<Product, "slug">): string {
+  return `/product/${product.slug}`;
+}
+
+export function getProductImageAlt(product: Product, index = 0): string {
+  return product.imageAlts[index] ?? product.imageAlt;
+}
+
+export function getProductSavings(product: Product): number | null {
+  if (
+    typeof product.compareAtPrice === "number" &&
+    product.compareAtPrice > product.price
+  ) {
+    return product.compareAtPrice - product.price;
+  }
+  return null;
+}
+
+const relatedCategories: Record<string, string[]> = {
+  smartphones: ["tablets", "wearables", "audio"],
+  laptops: ["tablets", "accessories"],
+  tablets: ["laptops", "smartphones"],
+  audio: ["accessories", "smartphones"],
+  accessories: ["laptops", "audio", "gaming"],
+  gaming: ["audio", "accessories"],
+  wearables: ["smartphones", "audio"],
+};
+
+export function getRelatedProducts(product: Product, limit = 4): Product[] {
+  const catalog = getCatalogProducts().filter((item) => item.id !== product.id);
+  const sameCategory = catalog.filter((item) => item.category === product.category);
+  const nearby = relatedCategories[product.category] ?? [];
+  const relatedCategory = catalog.filter(
+    (item) => nearby.includes(item.category) && item.category !== product.category,
+  );
+  const remaining = catalog.filter(
+    (item) => item.category !== product.category && !nearby.includes(item.category),
+  );
+
+  return [...sameCategory, ...relatedCategory, ...remaining].slice(0, limit);
+}
+
+export function formatSpecLabel(key: string): string {
+  return key
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2");
+}
+
 export function getCategories(): Category[] {
   return categories;
 }

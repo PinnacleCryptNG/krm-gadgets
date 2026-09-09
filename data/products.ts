@@ -18,12 +18,17 @@ export const products: Product[] = [
     images: [
       "/products/smartphones/samsung-galaxy-s25-navy-rear.webp",
       "/products/smartphones/samsung-galaxy-s25-navy-back.webp",
-      "/products/smartphones/samsung-galaxy-s25-navy-front.webp",
       "/products/smartphones/samsung-galaxy-s25-navy.webp",
+      "/products/smartphones/samsung-galaxy-s25-navy-front.webp",
     ],
     thumbnail: "/products/smartphones/samsung-galaxy-s25-navy-rear.webp",
-    imageAlt:
-      "Samsung Galaxy S25 in Navy, rear view of the triple camera array with a sliver of the front display.",
+    imageAlt: "Samsung Galaxy S25 Navy rear view",
+    imageAlts: [
+      "Samsung Galaxy S25 Navy rear view",
+      "Samsung Galaxy S25 Navy rear and front views",
+      "Samsung Galaxy S25 Navy 3/4 rear view",
+      "Samsung Galaxy S25 Navy front view",
+    ],
     description:
       "Compact flagship with a bright display and a triple rear camera. Demo listing with sample pricing — not a live inventory claim.",
     specifications: {
@@ -57,6 +62,9 @@ export const products: Product[] = [
     thumbnail: "/products/smartphones/google-pixel-9-placeholder.webp",
     imageAlt:
       "Labelled placeholder for Google Pixel 9. An official porcelain rear packshot was not sourced for this demo.",
+    imageAlts: [
+      "Labelled placeholder for Google Pixel 9. An official porcelain rear packshot was not sourced for this demo.",
+    ],
     description:
       "Clean Android and a distinctive camera bar. Official product photography was not sourced for this demo, so the card shows a labelled placeholder.",
     specifications: {
@@ -87,8 +95,8 @@ export const products: Product[] = [
     currency: "NGN",
     images: ["/products/laptops/macbook-air-13-m3-silver-open.webp"],
     thumbnail: "/products/laptops/macbook-air-13-m3-silver-open.webp",
-    imageAlt:
-      "13-inch MacBook Air with M3 in Silver, open, showing the Liquid Retina display and thin chassis.",
+    imageAlt: "MacBook Air 13-inch M3 Silver open front view",
+    imageAlts: ["MacBook Air 13-inch M3 Silver open front view"],
     description:
       "Light, silent, and ready for a full workday. Official Apple tech-spec render of the 13-inch M3 model in Silver. Demo pricing only.",
     specifications: {
@@ -117,13 +125,10 @@ export const products: Product[] = [
     category: "tablets",
     price: 980000,
     currency: "NGN",
-    images: [
-      "/products/tablets/ipad-air-11-m2-blue.webp",
-      "/products/tablets/ipad-air-m2-color-lineup.webp",
-    ],
+    images: ["/products/tablets/ipad-air-11-m2-blue.webp"],
     thumbnail: "/products/tablets/ipad-air-11-m2-blue.webp",
-    imageAlt:
-      "iPad Air 11-inch with M2 in Blue, official render showing the front display and rear camera.",
+    imageAlt: "iPad Air 11-inch M2 Blue front and rear view",
+    imageAlts: ["iPad Air 11-inch M2 Blue front and rear view"],
     description:
       "A sharp screen for notes, drawing, and media. Official Apple M2 iPad Air render in Blue. Demo pricing only.",
     specifications: {
@@ -156,11 +161,13 @@ export const products: Product[] = [
     images: [
       "/products/audio/sony-wh-1000xm5-black-card.webp",
       "/products/audio/sony-wh-1000xm5-black.webp",
-      "/products/audio/sony-wh-1000xm5-color-lineup.webp",
     ],
     thumbnail: "/products/audio/sony-wh-1000xm5-black-card.webp",
-    imageAlt:
-      "Sony WH-1000XM5 wireless headphones in black, official studio packshot with the Sony mark on the hinge.",
+    imageAlt: "Sony WH-1000XM5 Black 3/4 view",
+    imageAlts: [
+      "Sony WH-1000XM5 Black 3/4 view",
+      "Sony WH-1000XM5 Black studio packshot",
+    ],
     description:
       "Travel headphones with strong noise cancelling. Official Sony product photography of the WH-1000XM5. Demo pricing only.",
     specifications: {
@@ -191,6 +198,9 @@ export const products: Product[] = [
     thumbnail: "/products/wearables/samsung-galaxy-watch7-placeholder.webp",
     imageAlt:
       "Labelled placeholder for Samsung Galaxy Watch7. An official studio packshot was not sourced for this demo.",
+    imageAlts: [
+      "Labelled placeholder for Samsung Galaxy Watch7. An official studio packshot was not sourced for this demo.",
+    ],
     description:
       "Health tracking without pulling out your phone. Official Watch7 packshot was not sourced, so this card uses a labelled placeholder.",
     specifications: {
@@ -222,6 +232,9 @@ export const products: Product[] = [
     thumbnail: "/products/audio/samsung-galaxy-buds3-pro-placeholder.webp",
     imageAlt:
       "Labelled placeholder for Galaxy Buds3 Pro. An official product packshot was not sourced for this demo.",
+    imageAlts: [
+      "Labelled placeholder for Galaxy Buds3 Pro. An official product packshot was not sourced for this demo.",
+    ],
     description:
       "Everyday earbuds with a blade-style design. Official packshot was not sourced for this demo.",
     specifications: {
@@ -249,10 +262,15 @@ export const products: Product[] = [
     images: [
       "/products/accessories/logitech-mx-master-3s-graphite.webp",
       "/products/accessories/logitech-mx-master-3s-graphite-top.webp",
+      "/products/accessories/logitech-mx-master-3s-graphite-profile.webp",
     ],
     thumbnail: "/products/accessories/logitech-mx-master-3s-graphite.webp",
-    imageAlt:
-      "Logitech MX Master 3S in Graphite, official 3/4 studio render showing the MagSpeed wheel and thumb rest.",
+    imageAlt: "Logitech MX Master 3S Graphite 3/4 view",
+    imageAlts: [
+      "Logitech MX Master 3S Graphite 3/4 view",
+      "Logitech MX Master 3S Graphite top view",
+      "Logitech MX Master 3S Graphite left profile",
+    ],
     description:
       "A precise mouse for long desk sessions. Official Logitech studio photography of the MX Master 3S in Graphite. Demo pricing only.",
     specifications: {
@@ -278,19 +296,24 @@ export const products: Product[] = [
     compareAtPrice: 489000,
     currency: "NGN",
     images: [
-      "/products/smartphones/samsung-galaxy-a56-awesome-graphite-back.webp",
-      "/products/smartphones/samsung-galaxy-a56-5g.webp",
+      "/products/smartphones/samsung-galaxy-a56-awesome-graphite-rear.webp",
+      "/products/smartphones/samsung-galaxy-a56-awesome-graphite.webp",
     ],
-    thumbnail: "/products/smartphones/samsung-galaxy-a56-awesome-graphite-back.webp",
-    imageAlt:
-      "Samsung Galaxy A56 5G in Awesome Graphite, rear view of the triple camera array on a light studio backdrop.",
+    thumbnail:
+      "/products/smartphones/samsung-galaxy-a56-awesome-graphite-rear.webp",
+    imageAlt: "Samsung Galaxy A56 5G Awesome Graphite rear view",
+    imageAlts: [
+      "Samsung Galaxy A56 5G Awesome Graphite rear view",
+      "Samsung Galaxy A56 5G Awesome Graphite rear and front views",
+    ],
     description:
-      "A capable everyday phone at a clearer price. Official Samsung A-series press photography. Demo pricing only.",
+      "A capable everyday phone at a clearer price. Official Samsung Galaxy A56 5G product photography in Awesome Graphite. Demo pricing only.",
     specifications: {
       Display: "6.7-inch Super AMOLED",
       RearCamera: "50MP triple",
       Connectivity: "5G",
       Storage: "128GB sample configuration",
+      Color: "Awesome Graphite",
     },
     variants: [
       { id: "color-graphite", label: "Color", value: "Awesome Graphite" },
@@ -317,6 +340,9 @@ export const products: Product[] = [
     thumbnail: "/products/accessories/anker-737-power-bank-placeholder.webp",
     imageAlt:
       "Labelled placeholder for the Anker 737 Power Bank. Clean official packshots on Anker.com included promotional overlays, so they were not used.",
+    imageAlts: [
+      "Labelled placeholder for the Anker 737 Power Bank. Clean official packshots on Anker.com included promotional overlays, so they were not used.",
+    ],
     description:
       "High-capacity charging for phones and laptops. A clean official packshot without promotional text was not sourced, so this card uses a labelled placeholder.",
     specifications: {
@@ -345,11 +371,13 @@ export const products: Product[] = [
     images: [
       "/products/gaming/sony-dualsense-white-card.webp",
       "/products/gaming/sony-dualsense-white.webp",
-      "/products/gaming/sony-dualsense-white-studio.webp",
     ],
     thumbnail: "/products/gaming/sony-dualsense-white-card.webp",
-    imageAlt:
-      "Sony DualSense wireless controller in White, official PlayStation studio packshot, front view.",
+    imageAlt: "Sony DualSense Controller White front view",
+    imageAlts: [
+      "Sony DualSense Controller White front view",
+      "Sony DualSense Controller White studio packshot",
+    ],
     description:
       "A comfortable controller for console play. Official PlayStation product photography of the DualSense in White. Demo pricing only.",
     specifications: {

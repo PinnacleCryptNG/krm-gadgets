@@ -4,7 +4,7 @@ Static demo storefront for a Nigerian gadget retailer.
 
 **KRM Gadgets** — Smart Tech. Better Choices.
 
-This repository contains the brand system, a static homepage, and a client-side Shop catalogue. Checkout, product detail pages, and production integrations are not in this stage. The catalogue only shows products with verified authentic photography.
+This repository contains the brand system, homepage, Shop catalogue, and product detail pages. Checkout and production integrations are not in this stage. The catalogue only shows products with verified official manufacturer photography.
 
 ## Stack
 
@@ -21,7 +21,19 @@ npm install
 npm run dev
 ```
 
-The app serves at [http://localhost:43125](http://localhost:43125). Open `/` for the homepage and `/shop` for the product catalogue.
+The app serves at [http://localhost:43125](http://localhost:43125).
+
+| Route | Page |
+| --- | --- |
+| `/` | Homepage |
+| `/shop` | Product catalogue |
+| `/product/[slug]` | Product detail |
+
+Example product pages:
+
+- `/product/samsung-galaxy-s25`
+- `/product/macbook-air-13-m3`
+- `/product/sony-wh-1000xm5`
 
 ```bash
 npm run build
@@ -50,17 +62,19 @@ Colors, type, spacing, radius, shadows, motion, and container widths are defined
 
 ```
 app/            routes and global styles
-components/     reusable UI (layout, branding, commerce, shadcn primitives)
+components/     reusable UI (layout, branding, commerce, product, shop, shadcn primitives)
 data/           static catalog, product sources, and site copy
 lib/            tokens, utils, commerce boundary
 public/brand/   logo system
 public/products/ local product photography by category
 ```
 
-`data/productSources.ts` documents where each catalogue image was sourced. Those URLs are not shown on the storefront.
+`data/products.ts` is the single source of truth for catalogue copy, prices, and image paths.
+
+`data/productSources.ts` documents the official manufacturer origin of every product image. Those URLs are not shown on the storefront.
 
 `lib/commerce.ts` reads local data today. Payments, auth, orders, email, and messaging are intentionally unimplemented so those can be added later without rebuilding the frontend.
 
 ## Constraints
 
-This is a static demo. Do not connect a database, Supabase, Firebase, Paystack, Flutterwave, WhatsApp sending, email, authentication, or analytics in this stage. Catalogue search and filters run in the browser against `data/products.ts`.
+This is a static demo. Do not connect a database, Supabase, Firebase, Paystack, Flutterwave, WhatsApp sending, email, authentication, or analytics in this stage. Catalogue search and filters run in the browser against `data/products.ts`. Add to Cart and WhatsApp remain demo-only.

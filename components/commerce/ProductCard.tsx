@@ -4,7 +4,12 @@ import Link from "next/link";
 import { AddToCartButton } from "@/components/commerce/AddToCartButton";
 import { Badge } from "@/components/ui/badge";
 import type { Product } from "@/data/types";
-import { formatPrice, isProductListed } from "@/lib/commerce";
+import {
+  formatPrice,
+  getProductHref,
+  getProductImageAlt,
+  isProductListed,
+} from "@/lib/commerce";
 import { cn } from "@/lib/utils";
 
 const badgeVariant = {
@@ -36,7 +41,7 @@ export function ProductCard({
   className,
   tone = "light",
 }: ProductCardProps) {
-  const destination = href === null ? null : (href ?? "/#featured");
+  const destination = href === null ? null : (href ?? getProductHref(product));
   const badge = product.badge ? badgeVariant[product.badge] : undefined;
   const dark = tone === "dark";
   const listed = isProductListed(product);
@@ -47,7 +52,7 @@ export function ProductCard({
     <div className="relative block aspect-square overflow-hidden bg-white">
       <Image
         src={src}
-        alt={product.imageAlt}
+        alt={getProductImageAlt(product, 0)}
         fill
         sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw"
         className={cn(fit, "transition-transform duration-200 group-hover:scale-[1.02]")}
