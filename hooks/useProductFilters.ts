@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import type { Category } from "@/data/types";
@@ -20,14 +20,24 @@ export function useProductFilters(categories: readonly Category[]) {
     [categories],
   );
 
-  const query = useMemo(
+  const urlQuery = useMemo(
     () => parseShopQuery(searchParams, allowedCategories),
     [searchParams, allowedCategories],
   );
+  const urlKey = serializeShopQuery(urlQuery);
+
+  const [query, setQueryState] = useState(urlQuery);
+  const [seenUrlKey, setSeenUrlKey] = useState(urlKey);
+
+  if (urlKey !== seenUrlKey) {
+    setSeenUrlKey(urlKey);
+    setQueryState(urlQuery);
+  }
 
   const setQuery = useCallback(
     (next: ShopQuery) => {
       const serialized = serializeShopQuery(next);
+      setQueryState(next);
       const href = serialized ? `${pathname}?${serialized}` : pathname;
       router.replace(href, { scroll: false });
     },

@@ -65,6 +65,7 @@ export function FilterControls({
               return (
                 <CheckRow
                   key={brand}
+                  id={`${idPrefix}-brand-${slug}`}
                   checked={query.brands.includes(slug)}
                   onChange={(checked) =>
                     onChange({
@@ -144,6 +145,7 @@ export function FilterControls({
             {availability.map((item) => (
               <CheckRow
                 key={item}
+                id={`${idPrefix}-availability-${item}`}
                 checked={query.availability.includes(item)}
                 onChange={(checked) =>
                   onChange({
@@ -166,6 +168,7 @@ export function FilterControls({
             {conditions.map((item) => (
               <CheckRow
                 key={item}
+                id={`${idPrefix}-condition-${item}`}
                 checked={query.conditions.includes(item)}
                 onChange={(checked) =>
                   onChange({
@@ -227,20 +230,25 @@ function CheckRow({
   checked,
   onChange,
   label,
+  id,
 }: {
   checked: boolean;
   onChange: (checked: boolean) => void;
   label: string;
+  id: string;
 }) {
   return (
-    <label className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-md px-1 text-sm">
+    <div className="flex min-h-11 items-center gap-2.5 px-1">
       <input
+        id={id}
         type="checkbox"
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
         className="size-4 shrink-0 accent-primary focus-visible:ring-3 focus-visible:ring-ring/50"
       />
-      <span>{label}</span>
-    </label>
+      <label htmlFor={id} className="cursor-pointer text-sm">
+        {label}
+      </label>
+    </div>
   );
 }
