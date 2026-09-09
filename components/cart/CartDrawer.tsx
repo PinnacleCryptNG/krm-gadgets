@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { CartItem } from "@/components/cart/CartItem";
 import { CartSummary } from "@/components/cart/CartSummary";
@@ -15,6 +17,7 @@ import {
 } from "@/components/ui/sheet";
 
 export function CartDrawer() {
+  const pathname = usePathname();
   const {
     lines,
     itemCount,
@@ -26,6 +29,10 @@ export function CartDrawer() {
     setItemQuantity,
     removeItem,
   } = useCart();
+
+  useEffect(() => {
+    closeCart();
+  }, [pathname, closeCart]);
 
   return (
     <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>

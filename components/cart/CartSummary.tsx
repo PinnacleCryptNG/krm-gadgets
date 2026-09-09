@@ -38,7 +38,7 @@ export function CartSummary({
       <p className="text-xs leading-relaxed text-muted-foreground">
         Demo checkout — no payment or order will be processed.
       </p>
-      <div className={cn("flex flex-col gap-2", !drawer && "sm:flex-row-reverse")}>
+      <div className="flex flex-col gap-2">
         <Button asChild size="lg" className="w-full">
           <Link href="/checkout" onClick={onNavigate}>
             {drawer ? "Checkout" : "Proceed to Checkout"}
