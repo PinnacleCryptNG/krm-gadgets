@@ -27,6 +27,10 @@ export function getFeaturedProducts(): Product[] {
   return products.filter((product) => product.featured);
 }
 
+export function getDealProducts(): Product[] {
+  return products.filter((product) => product.deal);
+}
+
 export function getProductBySlug(slug: string): Product | null {
   return products.find((product) => product.slug === slug) ?? null;
 }

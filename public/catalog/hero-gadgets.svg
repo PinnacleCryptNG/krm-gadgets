@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Smartphones, a laptop, earbuds and a smartwatch arranged as a product display</title>
+  <rect width="960" height="760" rx="40" fill="#F1F5F9"/>
+  <rect x="36" y="36" width="888" height="688" rx="32" fill="#FFFFFF"/>
+  <!-- Laptop -->
+  <g transform="translate(70 150)">
+    <rect x="0" y="0" width="520" height="300" rx="18" fill="#0B1220"/>
+    <rect x="18" y="18" width="484" height="248" rx="8" fill="#121A2C"/>
+    <rect x="48" y="56" width="180" height="16" rx="4" fill="#087BFF"/>
+    <rect x="48" y="88" width="280" height="8" rx="3" fill="#64748B"/>
+    <rect x="48" y="108" width="220" height="8" rx="3" fill="#64748B"/>
+    <rect x="48" y="140" width="140" height="80" rx="10" fill="#1C2740"/>
+    <rect x="204" y="140" width="140" height="80" rx="10" fill="#1C2740"/>
+    <rect x="-24" y="304" width="568" height="20" rx="4" fill="#1A2333"/>
+    <rect x="190" y="324" width="140" height="10" rx="3" fill="#2C3648"/>
+  </g>
+  <!-- Phone overlapping laptop -->
+  <g transform="translate(560 90)">
+    <rect x="0" y="0" width="210" height="430" rx="32" fill="#0B1220"/>
+    <rect x="16" y="36" width="178" height="340" rx="12" fill="#121A2C"/>
+    <rect x="70" y="16" width="70" height="8" rx="4" fill="#64748B"/>
+    <circle cx="168" cy="20" r="6" fill="#00D4FF"/>
+    <path d="M70 140 v160 M70 220 l78 -70 M70 220 l78 70" stroke="#087BFF" stroke-width="10" stroke-linecap="square"/>
+    <rect x="78" y="392" width="54" height="6" rx="3" fill="#64748B"/>
+  </g>
+  <!-- Watch -->
+  <g transform="translate(96 430)">
+    <rect x="28" y="0" width="64" height="40" rx="10" fill="#2A3344"/>
+    <rect x="16" y="44" width="88" height="150" rx="26" fill="#0B1220"/>
+    <rect x="28" y="56" width="64" height="116" rx="18" fill="#121A2C"/>
+    <circle cx="60" cy="114" r="22" fill="none" stroke="#087BFF" stroke-width="5"/>
+    <circle cx="60" cy="114" r="4" fill="#00D4FF"/>
+    <rect x="28" y="198" width="64" height="40" rx="10" fill="#2A3344"/>
+  </g>
+  <!-- Earbuds case -->
+  <g transform="translate(280 500)">
+    <rect x="0" y="0" width="170" height="150" rx="48" fill="#0B1220"/>
+    <rect x="16" y="16" width="138" height="86" rx="36" fill="#121A2C"/>
+    <circle cx="52" cy="60" r="20" fill="#1C2740"/>
+    <circle cx="118" cy="60" r="20" fill="#1C2740"/>
+    <rect x="62" y="118" width="46" height="6" rx="3" fill="#64748B"/>
+    <circle cx="138" cy="28" r="5" fill="#00D4FF"/>
+  </g>
+</svg>

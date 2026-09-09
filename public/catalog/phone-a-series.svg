@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Demo smartphone illustration</title>
+  <rect width="640" height="640" fill="#F1F5F9"/>
+  <rect x="48" y="48" width="544" height="544" rx="36" fill="#FFFFFF"/>
+  <rect x="210" y="70" width="220" height="500" rx="28.0" fill="#3D4A5C"/>
+  <rect x="227.6" y="110.0" width="184.79999999999998" height="390.0" rx="12.6" fill="#121A2C"/>
+  <rect x="289.2" y="87.5" width="61.60000000000001" height="9.0" rx="2" fill="#64748B"/>
+  <circle cx="381.6" cy="92.5" r="5.5" fill="#00D4FF"/>
+  <rect x="249.6" y="180.0" width="140.8" height="40.0" rx="4" fill="#087BFF" opacity="0.85"/><rect x="249.6" y="250.0" width="101.2" height="17.5" rx="3" fill="#64748B"/>
+  <rect x="293.6" y="520.0" width="52.8" height="6.0" rx="2" fill="#64748B"/>
+
+</svg>

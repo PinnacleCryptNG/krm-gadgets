@@ -172,6 +172,10 @@
     scroll-behavior: smooth;
   }
 
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
   .skip-link {
     position: absolute;
     left: var(--space-4);

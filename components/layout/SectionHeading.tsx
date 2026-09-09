@@ -6,6 +6,7 @@ export type SectionHeadingProps = {
   description?: string;
   align?: "left" | "center";
   as?: "h1" | "h2" | "h3";
+  id?: string;
   className?: string;
 };
 
@@ -15,6 +16,7 @@ export function SectionHeading({
   description,
   align = "left",
   as: Heading = "h2",
+  id,
   className,
 }: SectionHeadingProps) {
   return (
@@ -30,7 +32,7 @@ export function SectionHeading({
           {eyebrow}
         </p>
       ) : null}
-      <Heading className="font-heading text-heading font-bold text-balance">
+      <Heading id={id} className="font-heading text-heading font-bold text-balance">
         {title}
       </Heading>
       {description ? (
